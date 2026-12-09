@@ -93,6 +93,20 @@ details>summary::-webkit-details-marker{display:none}
 .cur .mu{color:var(--mute);font-size:15px;margin:2px 0 0}
 .sug{margin:12px 0 0;font-size:15px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .sug b{color:var(--ink);font-weight:700}
+.hist{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
+.hist>div{background:var(--card2);border-radius:12px;padding:8px 12px;min-width:0}
+.hist .k{display:block;font-size:13px;color:var(--mute)}
+.hist b{display:block;font-size:19px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist .d{display:block;font-size:13px;color:var(--mute)}
+.hist .pr{box-shadow:inset 0 0 0 2px var(--accln)}
+.exp{display:grid;gap:8px;margin:8px 0 4px}
+.exp button{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;border-radius:14px;border:1px solid var(--edge);background:var(--card2);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.exp button b{font-size:17px;min-width:52px;font-variant-numeric:tabular-nums}
+.exp button span{font-size:14px;color:var(--mute)}
+.filebtn{position:relative;overflow:hidden}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+#print{display:none}
+@media print{body>*:not(#print){display:none!important}#print{display:block;color:#000;background:#fff;font-size:12px}#print table{width:100%;border-collapse:collapse;margin:6px 0 14px}#print th,#print td{border:1px solid #999;padding:3px 6px;text-align:start}#print h1{font-size:20px}#print h2{font-size:16px;margin-top:18px}#print h3{font-size:13px;margin:12px 0 2px}html,body{background:#fff!important}}
 .dials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
 .dials.one{grid-template-columns:minmax(0,1fr)}
 .dial{background:var(--card2);border-radius:16px;padding:10px 10px 12px;text-align:center}
@@ -314,6 +328,7 @@ const TX={
  ar:{tabs:['اليوم','الوزن','التقدم','السجل'],days:{push:['يوم الدفع','الصدر والأكتاف والترايسبس'],pull:['يوم السحب','الظهر والبايسبس'],legs:['يوم الأرجل والجذع','الأرجل والبطن'],rest:['يوم راحة','جذع اختياري']},
   sched:'الجدول',change:'تغيير اليوم',doneOf:(a,b)=>`${a} من ${b}`,setOf:(a,b)=>`المجموعة ${a} من ${b}`,
   weight:'الوزن',reps:'التكرار',kg:'كغ',sec:'ث',units:{kg:'كغ',hand:'كغ لكل يد',total:'كغ للمجموع',kgside:'كغ، لكل جهة',side:'لكل جهة'},
+  lastT:'آخر مرة',bestW:'أعلى وزن',bestR:'أفضل نتيجة',pr:'رقم جديد',noneYet:'لا يوجد بعد',repsU:'تكرار',
   sug:'المقترح',bump:'زِد الوزن',start:'ابدأ بوزن مريح',repsR:r=>`${r} تكرار`,secR:r=>`${r} ثانية`,
   logW:(w,r)=>`سجّل ${w} × ${r}`,logR:r=>`سجّل ${r} تكرار`,swap:'بديل',skip:'تخطٍّ',how:'الشرح',
   swapP:'اختر بديلًا إذا الجهاز مشغول:',skipP:'سبب التخطي:',skipped:'متخطّى',unskip:'إلغاء التخطي',
@@ -331,8 +346,12 @@ const TX={
   best:'أفضل نتيجة',nextS:'القادم المقترح',alt:'بديل',oldNote:'تواريخ السجل القديم تقريبية لأن أسابيعه لم تكن مؤرخة.',
   hTitle:'السجل',hSub:'جلساتك في التطبيق',none:'لم تسجّل أي جلسة بعد. ابدأ من شاشة اليوم.',sets:n=>n===1?'مجموعة واحدة':n===2?'مجموعتان':n<=10?`${n} مجموعات`:`${n} مجموعة`,delDay:'حذف هذا اليوم',delAsk:'حذف هذا اليوم نهائيًا؟',yesDel:'نعم، احذف',no:'لا',dayDel:'حُذف اليوم',
   oldT:'السجل القديم، 14 أسبوعًا',oldS:'أعلى وزن كل أسبوع من ملف الإكسل. الشرطة تعني أنه تُرك، والصح أنه أُدّي بدون وزن.',ex:'التمرين',
-  backup:'نسخة احتياطية',backupS:'انسخ كل بياناتك كنص لتحفظه في مكان آخر.',copy:'نسخ البيانات',copied:'نُسخت البيانات',copyFail:'تعذّر النسخ',
-  restoreS:'لنقل بياناتك من جهاز أو رابط آخر: الصق النص المنسوخ هنا. سيحلّ محل البيانات الحالية.',restoreLbl:'نص النسخة الاحتياطية',restore:'استعادة البيانات',restored:'استُعيدت البيانات',restoreBad:'النص غير صالح. انسخه كاملًا وأعد المحاولة.',
+  backup:'نسخة احتياطية',backupS:'أو انسخ كل بياناتك كنص لتلصقه في مكان آخر.',
+  expS:'احفظ نسخة من كل بياناتك في ملف على جوالك:',expHtml:'صفحة تُفتح في أي متصفح، وتقدر تستعيد بياناتك منها',expPdf:'للقراءة والطباعة. في نافذة الطباعة اختر الحفظ كملف',expXlsx:'جدول يُفتح في إكسل أو جداول جوجل',expDone:'حُفظ الملف في التنزيلات',
+  restoreT:'استعادة البيانات',restoreFile:'اختر ملف النسخة',restoreOr:'أو الصق النص المنسوخ:',
+  repTitle:'بيانات التمارين',exported:d=>`صُدّرت في ${d}`,sessT:'الجلسات',wT:'وزن الجسم',colDate:'التاريخ',colDay:'اليوم',colEx:'التمرين',colSet:'المجموعة',colW:'الوزن (كغ)',colR:'التكرار',colS:'الثواني',colSide:'الجهة',colNote:'ملاحظة',colSets:'المجموعات',colSrc:'المصدر',srcApp:'التطبيق',week:n=>`أسبوع ${n}`,sideRs:'يمين',sideLs:'يسار',
+  fileName:'تماريني',copy:'نسخ البيانات',copied:'نُسخت البيانات',copyFail:'تعذّر النسخ',
+  restoreS:'لنقل بياناتك من جهاز آخر أو بعد إعادة التثبيت. ستحلّ النسخة محل البيانات الحالية.',restoreLbl:'نص النسخة الاحتياطية',restore:'استعادة البيانات',restored:'استُعيدت البيانات',restoreBad:'النص غير صالح. انسخه كاملًا وأعد المحاولة.',
   sync:{db:'متزامن بين أجهزتك',local:'محفوظ على هذا الجهاز فقط',wait:'جارٍ الاتصال…'},saveFail:'تعذّر الحفظ. تحقّق من الاتصال وأعد المحاولة.',
   theme:{auto:'المظهر: تلقائي حسب الجوال',light:'المظهر: فاتح',dark:'المظهر: داكن'},langBtn:'EN',langLbl:'Switch to English',
   cred:'الرسوم المتحركة مأخوذة من مكتبة رسوم تمارين مفتوحة الترخيص، وعُدّلت بتحويلها إلى صور متحركة على خلفية داكنة. الترخيص يسمح بالاستخدام والتعديل بشرط ذكر المصدر. صور الأجهزة من تصويرك في النادي.',
@@ -340,6 +359,7 @@ const TX={
  en:{tabs:['Today','Weight','Progress','History'],days:{push:['Push day','Chest, shoulders, triceps'],pull:['Pull day','Back and biceps'],legs:['Legs and core','Legs and abs'],rest:['Rest day','Optional core']},
   sched:'scheduled',change:'Change day',doneOf:(a,b)=>`${a} of ${b}`,setOf:(a,b)=>`Set ${a} of ${b}`,
   weight:'Weight',reps:'Reps',kg:'kg',sec:'s',units:{kg:'kg',hand:'kg each hand',total:'kg total',kgside:'kg, each side',side:'each side'},
+  lastT:'Last time',bestW:'Heaviest',bestR:'Best',pr:'New record',noneYet:'None yet',repsU:'reps',
   sug:'Suggested',bump:'Add weight',start:'Start with a comfortable weight',repsR:r=>`${r} reps`,secR:r=>`${r} s`,
   logW:(w,r)=>`Log ${w} × ${r}`,logR:r=>`Log ${r} reps`,swap:'Swap',skip:'Skip',how:'How to',
   swapP:'Pick an alternative if the machine is busy:',skipP:'Why skip?',skipped:'Skipped',unskip:'Undo skip',
@@ -357,8 +377,12 @@ const TX={
   best:'Best',nextS:'Next suggested',alt:'Alternative',oldNote:'Old-log dates are approximate; those weeks were not dated.',
   hTitle:'History',hSub:'Sessions logged in the app',none:'No sessions yet. Start from the Today screen.',sets:n=>`${n} sets`,delDay:'Delete this day',delAsk:'Delete this day for good?',yesDel:'Yes, delete',no:'No',dayDel:'Day deleted',
   oldT:'Old log, 14 weeks',oldS:'Top weight each week from the Excel file. A dash means skipped; a check means done without weight.',ex:'Exercise',
-  backup:'Backup',backupS:'Copy all your data as text to keep somewhere else.',copy:'Copy data',copied:'Data copied',copyFail:"Couldn't copy",
-  restoreS:'To move your data from another device or link, paste the copied text here. It replaces the current data.',restoreLbl:'Backup text',restore:'Restore data',restored:'Data restored',restoreBad:'That text is not a valid backup. Copy all of it and try again.',
+  backup:'Backup',backupS:'Or copy all your data as text to paste somewhere else.',
+  expS:'Save a copy of all your data as a file on your phone:',expHtml:'Opens in any browser, and you can restore from it',expPdf:'For reading and printing. In the print window choose Save as PDF',expXlsx:'Spreadsheet for Excel or Google Sheets',expDone:'File saved to Downloads',
+  restoreT:'Restore data',restoreFile:'Choose backup file',restoreOr:'Or paste the copied text:',
+  repTitle:'Workout data',exported:d=>`Exported ${d}`,sessT:'Sessions',wT:'Body weight',colDate:'Date',colDay:'Day',colEx:'Exercise',colSet:'Set',colW:'Weight (kg)',colR:'Reps',colS:'Seconds',colSide:'Side',colNote:'Note',colSets:'Sets',colSrc:'Source',srcApp:'App',week:n=>`Week ${n}`,sideRs:'Right',sideLs:'Left',
+  fileName:'workouts',copy:'Copy data',copied:'Data copied',copyFail:"Couldn't copy",
+  restoreS:'To move your data from another device or after reinstalling. The backup replaces the current data.',restoreLbl:'Backup text',restore:'Restore data',restored:'Data restored',restoreBad:'That text is not a valid backup. Copy all of it and try again.',
   sync:{db:'Synced across your devices',local:'Saved on this device only',wait:'Connecting…'},saveFail:"Couldn't save. Check your connection and try again.",
   theme:{auto:'Theme: follows phone',light:'Theme: light',dark:'Theme: dark'},langBtn:'ع',langLbl:'التحويل إلى العربية',
   cred:'Animations come from an openly licensed exercise library, adapted into looping animations on a dark background. Machine photos are your own, taken at your gym.',
@@ -455,6 +479,19 @@ function suggest(id){
   if(e.h&&HNAME[e.h]===id&&OLD[e.h]){const[tg,h]=OLD[e.h];const wk=t>='2026-12-08'?tg[1]:tg[0];if(wk!=null)return {v:wk,from:'target'};const last=[...h].reverse().find(v=>typeof v==='number');if(last!=null)return {v:last,from:'old'}}
   return {v:null};
 }
+/* last session before today and best ever (old log included); updates as new sessions are logged */
+function histHTML(id,e){
+  const L=T(),t=today(),s=series(id).filter(p=>p.v!=null),prev=s.filter(p=>p.d<t),last=prev[prev.length-1];
+  const unit=esc(e.t==='w'?L.kg:e.t==='r'?L.repsU:L.sec),val=v=>`${N(fmtN(v))} ${unit}`;
+  const best=s.reduce((b,p)=>!b||p.v>=b.v?p:b,null),prevBest=prev.length?Math.max(...prev.map(p=>p.v)):null;
+  const isPR=!!best&&best.d===t&&prevBest!=null&&best.v>prevBest;
+  let lastV='—',lastD=L.noneYet;
+  if(last){lastV=val(last.v);
+    if(e.t==='w'&&!last.old){const ss=S.days[last.d]?.ex?.[id]?.sets||[],rr=Math.max(0,...ss.filter(x=>x.w===last.v).map(x=>x.r||0));if(rr)lastV+=` × ${N(rr)}`}
+    lastD=last.old?L.oldEntry:L.ago(diffD(last.d,t))}
+  const bestV=best?val(best.v):'—',bestD=!best?L.noneYet:best.old?L.oldEntry:best.d===t?L.ago(0):fmtD(best.d,{day:'numeric',month:'long'});
+  return `<div class="hist"><div><span class="k">${esc(L.lastT)}</span><b>${lastV}</b><span class="d">${esc(lastD)}</span></div><div${isPR?' class="pr"':''}><span class="k">${esc(e.t==='w'?L.bestW:L.bestR)}</span><b>${bestV}</b><span class="d">${isPR?`<span class="pill acc">${esc(L.pr)}</span>`:esc(bestD)}</span></div></div>`;
+}
 const choiceOf=(dk,i)=>{const sl=PLAN[dk].sl[i],c=S.choice[dk+i];return sl.includes(c)?c:sl[0]};
 const need=e=>e.s*(e.t==='t2'?2:1);
 const rng=e=>e.a===e.b?String(e.a):e.a+'–'+e.b;
@@ -476,6 +513,7 @@ function picSrc(e){return e.g?`img/${e.g}.gif`:e.ph?`img/machines/${e.ph}.jpg`:'
 function curCard(dk,x){
   const {id,e,r,n}=x,L=T(),sl=PLAN[dk].sl[x.i],sg=suggest(id),run=tm&&tm.id===id;
   let h=`<article class="cur" aria-labelledby="cn"><div class="hd"><button class="pic" data-a="big" data-id="${id}" aria-label="${esc(L.enlarge(nm(e)))}"><img src="${picSrc(e)}" alt="" width="72" height="72"></button><div><p class="nm" id="cn">${esc(nm(e))}</p><p class="mu">${r.skip?esc(L.skipped):esc(L.setOf(Math.min(n+1,x.need),x.need))} · ${esc(mus(e))}</p></div></div>`;
+  if(!r.skip)h+=histHTML(id,e);
   if(r.skip){h+=`<div class="panel"><p>${esc(L.skipped)}: ${esc(reason(r.skip))}</p><button class="ghost" data-a="unskip" data-id="${id}">${esc(L.unskip)}</button></div>`}
   else if(e.t==='w'||e.t==='r'){
     const u=e.u?L.units[e.u]:'';
@@ -629,10 +667,88 @@ function renderHistory(){
     return `<details class="pe"><summary><span class="t"><b>${esc(fmtD(k))}</b><span>${esc(L.days[d.k]?.[0]||'')}</span></span><span class="pill">${N(L.sets(n))}</span>${I('chev','chev')}</summary><div class="body"><ul class="list">${Object.entries(ex).map(([id,r])=>{const e=EX[id];if(!e)return '';return `<li><span>${esc(nm(e))}</span><span class="n">${r.skip?`<span class="pill acc">${esc(reason(r.skip))}</span>`:N((r.sets||[]).map(s=>setLabel(e,s)).join(' · '))}</span></li>`}).join('')}</ul>
      <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">${delAsk===k?`<span>${esc(L.delAsk)}</span><button class="ghost" data-a="dday" data-d="${k}" style="border-color:var(--bad);color:var(--bad)">${esc(L.yesDel)}</button><button class="ghost" data-a="ddayx">${esc(L.no)}</button>`:`<button class="ghost" data-a="ddayq" data-d="${k}">${esc(L.delDay)}</button>`}</div></div></details>`}).join(''):`<div class="card" style="color:var(--mute)">${esc(L.none)}</div>`;
   h+=`<details class="more" style="margin-top:24px"><summary>${esc(L.oldT)} ${I('chev','chev')}</summary><div class="body"><p style="font-size:14px;color:var(--mute)">${esc(L.oldS)}</p><div class="scroll"><table><thead><tr><th>${esc(L.ex)}</th>${Array.from({length:14},(_,i)=>`<th>${i+1}</th>`).join('')}</tr></thead><tbody>${Object.keys(OLD).map(o=>{const id=HNAME[o];return `<tr><td>${esc(EX[id]?nm(EX[id]):o)}</td>${OLD[o][1].map(v=>v==='/'?'<td class="s">—</td>':v==='done'?'<td>✓</td>':`<td>${v??''}</td>`).join('')}</tr>`}).join('')}</tbody></table></div></div></details>
-  <details class="more"><summary>${esc(L.backup)} ${I('chev','chev')}</summary><div class="body"><p style="font-size:14px;color:var(--mute)">${esc(L.backupS)}</p><button class="ghost" data-a="copy">${esc(L.copy)}</button>
-  <p style="font-size:14px;color:var(--mute);margin-top:16px">${esc(L.restoreS)}</p><textarea id="rst" dir="ltr" rows="3" aria-label="${esc(L.restoreLbl)}" spellcheck="false" style="width:100%;margin:8px 0;padding:10px;border-radius:12px;border:1px solid var(--edge);background:var(--card2);color:var(--ink);font:13px/1.4 ui-monospace,monospace"></textarea><button class="ghost" data-a="restore">${esc(L.restore)}</button></div></details>`;
+  <details class="more"${backupOpen?' open':''} id="bk"><summary>${esc(L.backup)} ${I('chev','chev')}</summary><div class="body"><p style="font-size:14px;color:var(--mute)">${esc(L.expS)}</p>
+  <div class="exp">${[['html',L.expHtml],['pdf',L.expPdf],['xlsx',L.expXlsx]].map(([f,s])=>`<button data-a="exp" data-f="${f}"><b dir="ltr" translate="no">.${f}</b><span>${esc(s)}</span></button>`).join('')}</div>
+  <p style="font-size:14px;color:var(--mute);margin-top:12px">${esc(L.backupS)}</p><button class="ghost" data-a="copy">${esc(L.copy)}</button>
+  <h3 style="font-size:16px;margin:20px 0 0">${esc(L.restoreT)}</h3><p style="font-size:14px;color:var(--mute)">${esc(L.restoreS)}</p>
+  <label class="ghost filebtn">${esc(L.restoreFile)}<input type="file" id="rstf" accept=".html,.htm,.json,.txt,text/html,application/json,text/plain"></label>
+  <p style="font-size:14px;color:var(--mute);margin-top:12px">${esc(L.restoreOr)}</p><textarea id="rst" dir="ltr" rows="3" aria-label="${esc(L.restoreLbl)}" spellcheck="false" style="width:100%;margin:8px 0;padding:10px;border-radius:12px;border:1px solid var(--edge);background:var(--card2);color:var(--ink);font:13px/1.4 ui-monospace,monospace"></textarea><button class="ghost" data-a="restore">${esc(L.restore)}</button></div></details>`;
   $('v-history').innerHTML=h;
 }
+
+/* ---------- export (html / pdf / xlsx) ---------- */
+let backupOpen=false;
+document.addEventListener('toggle',ev=>{if(ev.target.id==='bk')backupOpen=ev.target.open},true);
+const stamp=()=>today();
+function sessRows(){ /* one row per set, readable labels in the current language */
+  const L=T(),rows=[];
+  Object.keys(S.days).sort().forEach(k=>{const d=S.days[k];Object.entries(d.ex||{}).forEach(([id,r])=>{const e=EX[id];if(!e)return;
+    const base=[k,L.days[d.k]?.[0]||'',nm(e)];
+    if(r.skip&&!(r.sets||[]).length){rows.push([...base,'','','','','',reason(r.skip)]);return}
+    (r.sets||[]).forEach((s,j)=>rows.push([...base,j+1,s.w??'',e.t==='w'||e.t==='r'?(s.r??''):'',e.t==='t'||e.t==='t2'?(s.s??''):'',s.side==='L'?L.sideLs:s.side==='R'&&e.t==='t2'?L.sideRs:'',r.skip?reason(r.skip):'']))})});
+  return rows}
+function wRows(){const L=T();return wSeries().map(p=>[p.d,p.v,S.weights[p.d]!=null?L.srcApp:L.oldEntry])}
+function oldRows(){return Object.keys(OLD).map(o=>{const id=HNAME[o];return [EX[id]?nm(EX[id]):o,...OLD[o][1].map(v=>v==='/'?'—':v==='done'?'✓':v??'')]})}
+function reportBody(){
+  const L=T(),ks=Object.keys(S.days).sort().reverse();
+  const tb=(hd,rows)=>`<table><thead><tr>${hd.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  let h=`<h1>${esc(L.repTitle)}</h1><p>${esc(L.exported(fmtD(today())))}</p><h2>${esc(L.sessT)}</h2>`;
+  h+=ks.length?ks.map(k=>{const d=S.days[k];return `<h3>${esc(fmtD(k))} · ${esc(L.days[d.k]?.[0]||'')}</h3>`+tb([L.colEx,L.colSets],Object.entries(d.ex||{}).filter(([id])=>EX[id]).map(([id,r])=>[nm(EX[id]),r.skip&&!(r.sets||[]).length?reason(r.skip):(r.sets||[]).map(s=>setLabel(EX[id],s)).join('   ·   ')]))}).join(''):`<p>${esc(L.none)}</p>`;
+  h+=`<h2>${esc(L.wT)}</h2>`+tb([L.colDate,L.colW,L.colSrc],wRows().reverse());
+  h+=`<h2>${esc(L.oldT)}</h2>`+tb([L.ex,...Array.from({length:14},(_,i)=>String(i+1))],oldRows());
+  return h}
+function dl(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast(T().expDone)}
+function expHTML(){
+  const L=T(),json=JSON.stringify(S).replace(/</g,'\\u003c');
+  const doc=`<!DOCTYPE html><html lang="${LANG}" dir="${LANG==='ar'?'rtl':'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(L.repTitle)} ${stamp()}</title><style>body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;max-width:900px;margin:0 auto;padding:16px;line-height:1.5;color:#15181D;background:#fff}h1{font-size:24px}h2{font-size:19px;margin-top:28px;border-bottom:2px solid #FF6A3D;padding-bottom:4px}h3{font-size:15px;margin:16px 0 4px}table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:8px}th,td{border:1px solid #ccc;padding:5px 8px;text-align:start;vertical-align:top}th{background:#f3f4f2}td{font-variant-numeric:tabular-nums}div.x{overflow-x:auto}</style></head><body>${reportBody().replace(/<table>/g,'<div class="x"><table>').replace(/<\/table>/g,'</table></div>')}<script type="application/json" id="wt-backup">${json}<\/script></body></html>`;
+  dl(new Blob([doc],{type:'text/html'}),`${L.fileName}-${stamp()}.html`)}
+function expPDF(){
+  let p=$('print');if(!p){p=document.createElement('div');p.id='print';document.body.appendChild(p)}
+  p.innerHTML=reportBody();p.dir=LANG==='ar'?'rtl':'ltr';
+  const t=document.title;document.title=`${T().fileName}-${stamp()}`;
+  const done=()=>{document.title=t;p.innerHTML='';removeEventListener('afterprint',done)};addEventListener('afterprint',done);
+  setTimeout(()=>window.print(),50)}
+/* minimal .xlsx writer: stored (uncompressed) zip of SpreadsheetML parts */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){let c=-1;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^-1)>>>0}
+function zipStore(files,type){
+  const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+  for(const f of files){const nb=enc.encode(f.name),d=enc.encode(f.text),c=crc32(d);
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nb.length,true);
+    parts.push(new Uint8Array(h.buffer),nb,d);
+    const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(14,0x21,true);ch.setUint32(16,c,true);ch.setUint32(20,d.length,true);ch.setUint32(24,d.length,true);ch.setUint16(28,nb.length,true);ch.setUint32(42,off,true);
+    cen.push(new Uint8Array(ch.buffer),nb);off+=30+nb.length+d.length}
+  const cs=cen.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type})}
+const xe=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
+function colName(i){let s='';i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=(i-m-1)/26}return s}
+function sheetXML(rows,widths){
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"${LANG==='ar'?' rightToLeft="1"':''}><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>{const ref=colName(ci)+(ri+1),st=ri===0?' s="1"':'';if(v==null||v==='')return '';if(typeof v==='number'&&isFinite(v))return `<c r="${ref}"${st}><v>${v}</v></c>`;return `<c r="${ref}" t="inlineStr"${st}><is><t xml:space="preserve">${xe(v)}</t></is></c>`}).join('')}</row>`).join('')}</sheetData></worksheet>`}
+function expXLSX(){
+  const L=T(),sh=[
+    [L.sessT,[[L.colDate,L.colDay,L.colEx,L.colSet,L.colW,L.colR,L.colS,L.colSide,L.colNote],...sessRows()],[12,16,30,10,12,10,10,10,18]],
+    [L.wT,[[L.colDate,L.colW,L.colSrc],...wRows()],[12,12,18]],
+    [L.oldT.slice(0,31),[[L.ex,...Array.from({length:14},(_,i)=>L.week(i+1))],...oldRows()],[30,...Array(14).fill(10)]]];
+  const NS='http://schemas.openxmlformats.org',X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const files=[
+    {name:'[Content_Types].xml',text:`${X}<Types xmlns="${NS}/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sh.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`},
+    {name:'_rels/.rels',text:`${X}<Relationships xmlns="${NS}/package/2006/relationships"><Relationship Id="rId1" Type="${NS}/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`},
+    {name:'xl/workbook.xml',text:`${X}<workbook xmlns="${NS}/spreadsheetml/2006/main" xmlns:r="${NS}/officeDocument/2006/relationships"><sheets>${sh.map((s,i)=>`<sheet name="${xe(s[0])}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`},
+    {name:'xl/_rels/workbook.xml.rels',text:`${X}<Relationships xmlns="${NS}/package/2006/relationships">${sh.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${NS}/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sh.length+1}" Type="${NS}/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`},
+    {name:'xl/styles.xml',text:`${X}<styleSheet xmlns="${NS}/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`},
+    ...sh.map((s,i)=>({name:`xl/worksheets/sheet${i+1}.xml`,text:sheetXML(s[1],s[2])}))];
+  dl(zipStore(files,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),`${L.fileName}-${stamp()}.xlsx`)}
+function doRestore(j){
+  const L=T();
+  if(!j||typeof j!=='object'||!j.days||typeof j.days!=='object'){toast(L.restoreBad);return}
+  try{localStorage.setItem(LS+'-before-restore',JSON.stringify(S))}catch(x){}
+  const old=S;S={days:j.days||{},weights:j.weights||{},choice:j.choice||{}};
+  if(mode==='db'){Object.keys(old.days).forEach(k=>{if(!S.days[k])put(base+'/lists/days/'+k,null)});Object.keys(S.days).forEach(saveDay);
+    Object.keys(old.weights).forEach(k=>{if(S.weights[k]==null)put(base+'/lists/weights/'+k,null)});Object.keys(S.weights).forEach(saveW);saveChoice()}
+  else lsSave();
+  render();toast(L.restored)}
+function parseBackup(t){t=String(t||'').trim();const m=t.match(/<script type="application\/json" id="wt-backup">([\s\S]*?)<\/script>/);try{return JSON.parse(m?m[1]:t)}catch(x){return null}}
+document.addEventListener('change',ev=>{const t=ev.target;if(t.id!=='rstf'||!t.files||!t.files[0])return;const f=t.files[0];f.text().then(x=>doRestore(parseBackup(x)),()=>toast(T().restoreBad));t.value=''});
 
 /* ---------- chrome, routing & events ---------- */
 const VIEWS=['today','weight','progress','history'];
@@ -694,14 +810,8 @@ document.addEventListener('click',ev=>{
   if(a==='ddayq'){delAsk=b.dataset.d;renderHistory();return}
   if(a==='ddayx'){delAsk=null;renderHistory();return}
   if(a==='dday'){const k=b.dataset.d;delete S.days[k];put(base+'/lists/days/'+k,null);delAsk=null;render();toast(L.dayDel);return}
-  if(a==='restore'){let j=null;try{j=JSON.parse(document.getElementById('rst').value.trim())}catch(x){}
-    if(!j||typeof j!=='object'||!j.days||typeof j.days!=='object'){toast(L.restoreBad);return}
-    try{localStorage.setItem(LS+'-before-restore',JSON.stringify(S))}catch(x){}
-    const old=S;S={days:j.days||{},weights:j.weights||{},choice:j.choice||{}};
-    if(mode==='db'){Object.keys(old.days).forEach(k=>{if(!S.days[k])put(base+'/lists/days/'+k,null)});Object.keys(S.days).forEach(saveDay);
-      Object.keys(old.weights).forEach(k=>{if(S.weights[k]==null)put(base+'/lists/weights/'+k,null)});Object.keys(S.weights).forEach(saveW);saveChoice()}
-    else lsSave();
-    render();toast(L.restored);return}
+  if(a==='restore'){doRestore(parseBackup($('rst').value));return}
+  if(a==='exp'){const f=b.dataset.f;if(f==='html')expHTML();else if(f==='pdf')expPDF();else expXLSX();return}
   if(a==='copy'){navigator.clipboard?.writeText(JSON.stringify(S)).then(()=>toast(L.copied),()=>toast(L.copyFail));return}
 });
 const closeOv=()=>$('ov').classList.remove('on');

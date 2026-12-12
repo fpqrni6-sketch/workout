@@ -1,4 +1,4 @@
-const V='wt-8CE5C8A6EF';
+const V='wt-EDE760E56F';
 const FILES=[
   './',
   'index.html',

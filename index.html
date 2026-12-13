@@ -385,7 +385,7 @@ const REASON_EN={'الجهاز مشغول':'Machine busy','ألم أو إصاب�
 /* ---------- language ---------- */
 const TX={
  ar:{tabs:['اليوم','الوزن','التقدم','السجل'],days:{push:['يوم الدفع','الصدر والأكتاف والترايسبس'],pull:['يوم السحب','الظهر والبايسبس'],legs:['يوم الأرجل والجذع','الأرجل والبطن'],rest:['يوم راحة','جذع اختياري']},
-  sched:'الجدول',change:'تغيير اليوم',doneOf:(a,b)=>`${a} من ${b}`,setOf:(a,b)=>`المجموعة ${a} من ${b}`,
+  change:'تغيير اليوم',doneOf:(a,b)=>`${a} من ${b}`,setOf:(a,b)=>`المجموعة ${a} من ${b}`,
   weight:'الوزن',reps:'التكرار',kg:'كغ',sec:'ث',units:{kg:'كغ',hand:'كغ لكل يد',total:'كغ للمجموع',kgside:'كغ، لكل جهة',side:'لكل جهة'},
   lastT:'آخر مرة',bestW:'أعلى وزن',bestR:'أفضل نتيجة',pr:'رقم جديد',noneYet:'لا يوجد بعد',repsU:'تكرار',
   sug:'المقترح',bump:'زِد الوزن',start:'ابدأ بوزن مريح',repsR:r=>`${r} تكرار`,secR:r=>`${r} ثانية`,
@@ -416,7 +416,7 @@ const TX={
   cred:'الرسوم المتحركة مأخوذة من مكتبة رسوم تمارين مفتوحة الترخيص، وعُدّلت بتحويلها إلى صور متحركة على خلفية داكنة. الترخيص يسمح بالاستخدام والتعديل بشرط ذكر المصدر. صور الأجهزة من تصويرك في النادي.',
   loc:'ar-u-ca-gregory-nu-latn'},
  en:{tabs:['Today','Weight','Progress','History'],days:{push:['Push day','Chest, shoulders, triceps'],pull:['Pull day','Back and biceps'],legs:['Legs and core','Legs and abs'],rest:['Rest day','Optional core']},
-  sched:'scheduled',change:'Change day',doneOf:(a,b)=>`${a} of ${b}`,setOf:(a,b)=>`Set ${a} of ${b}`,
+  change:'Change day',doneOf:(a,b)=>`${a} of ${b}`,setOf:(a,b)=>`Set ${a} of ${b}`,
   weight:'Weight',reps:'Reps',kg:'kg',sec:'s',units:{kg:'kg',hand:'kg each hand',total:'kg total',kgside:'kg, each side',side:'each side'},
   lastT:'Last time',bestW:'Heaviest',bestR:'Best',pr:'New record',noneYet:'None yet',repsU:'reps',
   sug:'Suggested',bump:'Add weight',start:'Start with a comfortable weight',repsR:r=>`${r} reps`,secR:r=>`${r} s`,
@@ -503,7 +503,7 @@ const saveChoice=()=>put(base+'/settings',{choice:S.choice});
 const sid=s=>s.id??s.ref?.id??'';
 async function connect(){
   let timer=setTimeout(()=>fallback(),10000);
-  function fallback(){if(mode!=='wait')return;mode='local';lsLoad();render()}
+  function fallback(){if(mode!=='wait')return;mode='local';lsLoad();for(const k in draft)delete draft[k]; /* drafts made before the data arrived used old suggestions */render()}
   try{
     const cu=window.claude?.use;if(!cu)throw 0;
     const [d,u]=await Promise.all([cu('db'),cu('user')]);
@@ -619,11 +619,11 @@ function finHTML(info){const L=T(),t=today(),sets=info.flatMap(x=>x.r.sets||[]),
   const mins=at.length>1?Math.round((Math.max(...at)-Math.min(...at))/6e4):0;
   return `<div class="fin"><b class="h">${esc(L.allDone)}</b><span>${esc(L.allDoneS)}</span><div class="trio"><div><div class="v">${sets.length}</div><div class="k">${esc(L.fSets)}</div></div><div><div class="v">${pr}</div><div class="k">${esc(L.fPR)}</div></div><div><div class="v">${mins||'—'}</div><div class="k">${esc(L.fMin)}</div></div></div></div>`}
 function renderToday(){
-  const L=T(),sched=SCHED[parse(today()).getDay()],dk=curKind(),info=slotInfo(dk);
+  const L=T(),dk=curKind(),info=slotInfo(dk);
   $('title').textContent=L.days[dk][0];
   let act=activeSlot!=null&&info[activeSlot]?activeSlot:(info.find(x=>!x.done)?.i??-1);
   let h='';
-  if(pickDay)h+=`<div class="chips" style="margin:8px 0 14px">${Object.keys(PLAN).map(k=>`<button class="chip" data-a="kind" data-k="${k}" aria-pressed="${k===dk}"><span class="pl"></span>${esc(L.days[k][0])}${k===sched?` (${esc(L.sched)})`:''}</button>`).join('')}</div>`;
+  if(pickDay)h+=`<div class="chips" style="margin:8px 0 14px">${Object.keys(PLAN).map(k=>`<button class="chip" data-a="kind" data-k="${k}" aria-pressed="${k===dk}"><span class="pl"></span>${esc(L.days[k][0])}</button>`).join('')}</div>`;
   h+=weekHTML()+bellHTML(info,act);
   if(dk==='rest')h+=`<p class="rest">${esc(L.rest)}</p>`;
   h+=act>=0?curCard(dk,info[act]):finHTML(info);

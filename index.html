@@ -567,7 +567,11 @@ function getDraft(id){
   return draft[id]={w:last?.w??sg.v??null,r:last?.r??e.b,s:sg.v??e.a,side:'R'};
 }
 function setLabel(e,s){if(e.t==='w')return fmtN(s.w)+' × '+s.r;if(e.t==='r')return s.r+'×';return (e.t==='t2'?(s.side==='L'?'L ':'R '):'')+s.s+'s'}
-function curKind(){const tk=today();return dayKind||S.days[tk]?.k||SCHED[parse(tk).getDay()]}
+let dayKindD=null; /* the date a manual day choice was made on; it does not carry into the next day */
+function curKind(){const tk=today();return (dayKindD===tk&&dayKind)||S.days[tk]?.k||SCHED[parse(tk).getDay()]}
+const PLAN_OF={};Object.entries(PLAN).forEach(([p,v])=>v.sl.flat().forEach(id=>PLAN_OF[id]=p));
+function kindOf(k){const d=S.days[k];if(!d)return null;const c={};Object.entries(d.ex||{}).forEach(([id,r])=>{const n=(r.sets||[]).length,p=PLAN_OF[id];if(n&&p)c[p]=(c[p]||0)+n});
+  const b=Object.entries(c).sort((x,y)=>y[1]-x[1])[0];return b?b[0]:d.k}
 function slotInfo(dk){const ex=S.days[today()]?.ex||{};return PLAN[dk].sl.map((_,i)=>{const id=choiceOf(dk,i),e=EX[id],r=ex[id]||{},n=(r.sets||[]).length;return {i,id,e,r,n,need:need(e),done:!!r.skip||n>=need(e)}})}
 function goLabel(id){const e=EX[id],d=getDraft(id),q=s=>'⁦'+s+'⁩';return e.t==='w'?T().logW('⁦'+(d.w==null?'—':fmtN(d.w)),d.r+'⁩'):T().logR(q(d.r))}
 function dial(id,f,label,unit){const d=getDraft(id);return `<div class="stp"><button data-a="dec" data-id="${id}" data-f="${f}" aria-label="− ${label}">−</button><div><label for="in-${id}-${f}" dir="auto">${label}${unit?` (${unit})`:''}</label><input id="in-${id}-${f}" inputmode="decimal" autocomplete="off" data-id="${id}" data-f="${f}" value="${d[f]==null?'':esc(fmtN(d[f]))}" placeholder="0"></div><button data-a="inc" data-id="${id}" data-f="${f}" aria-label="+ ${label}">+</button></div>`}
@@ -609,7 +613,7 @@ const setsOn=k=>Object.values(S.days[k]?.ex||{}).reduce((a,r)=>a+(r.sets||[]).le
 const wdays=()=>Array.from({length:7},(_,i)=>`<li class="wd" aria-hidden="true">${esc(parse(addD('2026-12-06',i)).toLocaleDateString(T().loc,{weekday:LANG==='ar'?'narrow':'short'}))}</li>`).join('');
 function weekHTML(){
   const L=T(),t=today(),w0=weekStart(t);
-  return `<ul class="week">${wdays()}${Array.from({length:7},(_,i)=>{const k=addD(w0,i),now=k===t,n=setsOn(k),kd=now?curKind():S.days[k]?.k||SCHED[i],full=n>0&&!(now&&slotInfo(kd).some(x=>!x.done)),plan=!full&&k>=t;
+  return `<ul class="week">${wdays()}${Array.from({length:7},(_,i)=>{const k=addD(w0,i),now=k===t,n=setsOn(k),kd=now&&!n?curKind():kindOf(k)||SCHED[i],full=n>0&&!(now&&slotInfo(kd).some(x=>!x.done)),plan=!full&&k>=t;
     return `<li><span class="dy${full?' full':plan?' plan':''}${now?' now':''}" data-k="${kd}" role="img" aria-label="${esc(fmtD(k)+'، '+L.days[kd][0]+(n?'، '+L.sets(n):''))}">${parse(k).getDate()}</span></li>`}).join('')}</ul>`}
 const PH=[46,46,42,42,36,36,30,30];
 function bellHTML(info,act){const L=T(),d=info.filter(x=>x.done).length;
@@ -744,14 +748,14 @@ let delAsk=null;
 let openDay=null;
 function calHTML(){
   const L=T(),t=today(),w0=addD(weekStart(t),-28);
-  return `<div class="card" style="margin-top:12px"><ul class="cal" style="margin:0">${wdays()}${Array.from({length:35},(_,i)=>{const k=addD(w0,i),n=setsOn(k),kd=S.days[k]?.k,c=`dy${k===t?' now':''}`;
+  return `<div class="card" style="margin-top:12px"><ul class="cal" style="margin:0">${wdays()}${Array.from({length:35},(_,i)=>{const k=addD(w0,i),n=setsOn(k),kd=kindOf(k),c=`dy${k===t?' now':''}`;
     return `<li>${n&&kd?`<button class="${c} full" data-a="hgo" data-d="${k}" data-k="${kd}" aria-label="${esc(fmtD(k)+'، '+L.days[kd][0])}">${parse(k).getDate()}</button>`:`<span class="${c}${k>t?' off':''}" style="background:var(--card2)">${parse(k).getDate()}</span>`}</li>`}).join('')}</ul>
    <div class="leg" style="margin-top:14px">${['push','pull','legs','rest'].map(k=>`<span data-k="${k}"><i style="width:8px;height:18px;border-radius:3px;background:var(--acc)"></i>${esc(L.days[k][0])}</span>`).join('')}</div></div>`}
 function renderHistory(){
   const L=T();$('title').textContent=L.hTitle;
   const ks=Object.keys(S.days).sort().reverse();
   let h=calHTML()+(ks.length?`<h2>${esc(L.sessT)}</h2><div class="grp">`+ks.map(k=>{const d=S.days[k],ex=d.ex||{},n=setsOn(k);
-    return `<details class="pe" id="d-${k}" data-k="${esc(d.k||'push')}"${openDay===k||delAsk===k?' open':''}><summary><span class="pl"></span><span class="t"><b>${esc(L.days[d.k]?.[0]||'')}</b><span>${esc(fmtD(k))}</span></span><span class="pill">${esc(L.sets(n))}</span>${I('chev','chev')}</summary><div class="body"><ul class="list">${Object.entries(ex).map(([id,r])=>{const e=EX[id];if(!e)return '';return `<li><span>${esc(nm(e))}</span><span class="n">${r.skip?`<span class="pill acc">${esc(reason(r.skip))}</span>`:(r.sets||[]).map(s=>`<span style="display:block;white-space:nowrap">${setUI(e,s)}</span>`).join('')}</span></li>`}).join('')}</ul>
+    return `<details class="pe" id="d-${k}" data-k="${esc(kindOf(k)||'push')}"${openDay===k||delAsk===k?' open':''}><summary><span class="pl"></span><span class="t"><b>${esc(L.days[kindOf(k)]?.[0]||'')}</b><span>${esc(fmtD(k))}</span></span><span class="pill">${esc(L.sets(n))}</span>${I('chev','chev')}</summary><div class="body"><ul class="list">${Object.entries(ex).map(([id,r])=>{const e=EX[id];if(!e)return '';return `<li><span>${esc(nm(e))}</span><span class="n">${r.skip?`<span class="pill acc">${esc(reason(r.skip))}</span>`:(r.sets||[]).map(s=>`<span style="display:block;white-space:nowrap">${setUI(e,s)}</span>`).join('')}</span></li>`}).join('')}</ul>
      <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">${delAsk===k?`<span>${esc(L.delAsk)}</span><button class="ghost" data-a="dday" data-d="${k}" style="border-color:var(--bad);color:var(--bad)">${esc(L.yesDel)}</button><button class="ghost" data-a="ddayx">${esc(L.no)}</button>`:`<button class="ghost" data-a="ddayq" data-d="${k}">${esc(L.delDay)}</button>`}</div></div></details>`}).join('')+'</div>':`<div class="card" style="color:var(--mute);margin-top:12px">${esc(L.none)}</div>`);
   h+=`<details class="more" style="margin-top:24px"><summary>${esc(L.oldT)} ${I('chev','chev')}</summary><div class="body"><p class="note">${esc(L.oldS)}</p><div class="scroll"><table><thead><tr><th>${esc(L.ex)}</th>${Array.from({length:14},(_,i)=>`<th>${i+1}</th>`).join('')}</tr></thead><tbody>${Object.keys(OLD).map(o=>{const id=HNAME[o];return `<tr><td>${esc(EX[id]?nm(EX[id]):o)}</td>${OLD[o][1].map(v=>v==='/'?'<td class="s">—</td>':v==='done'?'<td>✓</td>':`<td>${v??''}</td>`).join('')}</tr>`}).join('')}</tbody></table></div></div></details>
   <details class="more"${backupOpen?' open':''} id="bk"><summary>${esc(L.backup)} ${I('chev','chev')}</summary><div class="body"><p class="note">${esc(L.expS)}</p>
@@ -770,7 +774,7 @@ const stamp=()=>today();
 function sessRows(){ /* one row per set, readable labels in the current language */
   const L=T(),rows=[];
   Object.keys(S.days).sort().forEach(k=>{const d=S.days[k];Object.entries(d.ex||{}).forEach(([id,r])=>{const e=EX[id];if(!e)return;
-    const base=[k,L.days[d.k]?.[0]||'',nm(e)];
+    const base=[k,L.days[kindOf(k)]?.[0]||'',nm(e)];
     if(r.skip&&!(r.sets||[]).length){rows.push([...base,'','','','','',reason(r.skip)]);return}
     (r.sets||[]).forEach((s,j)=>rows.push([...base,j+1,s.w??'',e.t==='w'||e.t==='r'?(s.r??''):'',e.t==='t'||e.t==='t2'?(s.s??''):'',s.side==='L'?L.sideLs:s.side==='R'&&e.t==='t2'?L.sideRs:'',r.skip?reason(r.skip):'']))})});
   return rows}
@@ -780,7 +784,7 @@ function reportBody(){
   const L=T(),ks=Object.keys(S.days).sort().reverse();
   const tb=(hd,rows)=>`<table><thead><tr>${hd.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   let h=`<h1>${esc(L.repTitle)}</h1><p>${esc(L.exported(fmtD(today())))}</p><h2>${esc(L.sessT)}</h2>`;
-  h+=ks.length?ks.map(k=>{const d=S.days[k];return `<h3>${esc(fmtD(k))} · ${esc(L.days[d.k]?.[0]||'')}</h3>`+tb([L.colEx,L.colSets],Object.entries(d.ex||{}).filter(([id])=>EX[id]).map(([id,r])=>[nm(EX[id]),r.skip&&!(r.sets||[]).length?reason(r.skip):(r.sets||[]).map(s=>setLabel(EX[id],s)).join('   ·   ')]))}).join(''):`<p>${esc(L.none)}</p>`;
+  h+=ks.length?ks.map(k=>{const d=S.days[k];return `<h3>${esc(fmtD(k))} · ${esc(L.days[kindOf(k)]?.[0]||'')}</h3>`+tb([L.colEx,L.colSets],Object.entries(d.ex||{}).filter(([id])=>EX[id]).map(([id,r])=>[nm(EX[id]),r.skip&&!(r.sets||[]).length?reason(r.skip):(r.sets||[]).map(s=>setLabel(EX[id],s)).join('   ·   ')]))}).join(''):`<p>${esc(L.none)}</p>`;
   h+=`<h2>${esc(L.wT)}</h2>`+tb([L.colDate,L.colW,L.colSrc],wRows().reverse());
   h+=`<h2>${esc(L.oldT)}</h2>`+tb([L.ex,...Array.from({length:14},(_,i)=>String(i+1))],oldRows());
   return h}
@@ -885,7 +889,7 @@ document.addEventListener('click',ev=>{
   if(a==='swap'){S.choice[b.dataset.slot]=id;saveChoice();panel=null;render();return}
   if(a==='pickday'){pickDay=!pickDay;render();return}
   if(a==='hgo'){openDay=b.dataset.d;renderHistory();openDay=null;$('d-'+b.dataset.d)?.scrollIntoView({block:'center'});return}
-  if(a==='kind'){dayKind=b.dataset.k;pickDay=false;activeSlot=null;panel=null;const d=S.days[today()];if(d){d.k=dayKind;saveDay(today())}render();return}
+  if(a==='kind'){dayKind=b.dataset.k;dayKindD=today();pickDay=false;activeSlot=null;panel=null;const d=S.days[today()];if(d){d.k=dayKind;saveDay(today())}render();return}
   if(a==='skip'){day();rec(id).skip=b.dataset.r;panel=null;activeSlot=null;saveDay(today());render();return}
   if(a==='unskip'){const r=rec(id);delete r.skip;if(!(r.sets||[]).length)delete S.days[today()].ex[id];saveDay(today());render();return}
   if(a==='side'){if(!tm){getDraft(id).side=b.dataset.side;renderToday()}return}

@@ -353,7 +353,7 @@ td.s{color:var(--bad)}
 .cred .en{direction:ltr;text-align:left}
 .cred a{color:inherit}
 #print{display:none}
-@media print{body>*:not(#print){display:none!important}#print{display:block;color:#000;background:#fff;font-size:12px}#print table{width:100%;border-collapse:collapse;margin:6px 0 14px}#print th,#print td{border:1px solid #999;padding:3px 6px;text-align:start;position:static;background:none}#print h1{font-size:20px}#print h2{font-size:16px;margin-top:18px}#print h3{font-size:13px;margin:12px 0 2px}html,body{background:#fff!important}}
+@media print{body>*:not(#print){display:none!important}#print{display:block}html,body{background:#fff!important;margin:0!important;padding:0!important;min-height:0!important;height:auto!important}}
 @media(max-width:375px){.stats .d{white-space:normal;line-height:1.3}.stats b .num{font-size:23px}.stp>button,.tgt button{width:60px}.stp label{white-space:normal}.cur .pic{width:96px;height:92px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -540,7 +540,11 @@ const TX={
   cred:'Animations come from an openly licensed exercise library, adapted into looping animations on a dark background. Machine photos are your own, taken at your gym.',
   loc:'en-GB'}
 };
-Object.assign(TX.ar,{kcalT:'السعرات اليومية',colItem:'البند',colVal:'القيمة',nAt:d=>`محسوبة يوم ${d}، وتتغير مع وزنك.`,srcBase:'القياس الأول',kcalU:'سعرة',trendW:'الوزن المتجه',
+Object.assign(TX.ar,{rpPeriod:(a,b)=>`من ${a} إلى ${b}`,rpSess:'الجلسات',rpSets:'المجموعات',rpTrend:'الوزن المتجه',rpKcal:'السعرات اليومية',rpSince:v=>`${v} كغ منذ البداية`,rpPerDay:'في اليوم',
+  rpMix:'توزيع الجلسات',rpBody:'الجسم والتغذية',rpPath:'مسار الوزن',rpLog:'كل القياسات',rpOld:'سجل قديم',rpProf:p=>`${p.sex==='m'?'ذكر':'أنثى'}، ${p.age} سنة، ${p.h} سم، ${p.days} أيام تمرين`,rpWaist:'البطن',rpNeck:'الرقبة',rpFoot:'صُدّر من تطبيق متابعة التمارين.',rpEx:n=>n===1?'تمرين واحد':n===2?'تمرينان':n<=10?`${n} تمارين`:`${n} تمرينًا`,
+  rpProg:'تقدّم التمارين',rpProgNote:'لكل تمرين أثقل مجموعة في أول جلسة وآخر جلسة. تفاصيل كل مجموعة في ملف Excel.',rpFirst:'أول جلسة',rpLast:'آخر جلسة',rpBest:'الأفضل',rpChg:'التغيّر',rpLine:'الاتجاه',rpReps:'تكرار',rpSame:'بدون تغيير',
+  rpSessN:n=>n===1?'جلسة واحدة':n===2?'جلستان':n<=10?`${n} جلسات`:`${n} جلسة`,rpTimes:n=>n===1?'مرة واحدة':n===2?'مرتان':n<=10?`${n} مرات`:`${n} مرة`,
+kcalT:'السعرات اليومية',colItem:'البند',colVal:'القيمة',nAt:d=>`محسوبة يوم ${d}، وتتغير مع وزنك.`,srcBase:'القياس الأول',kcalU:'سعرة',trendW:'الوزن المتجه',
 tNow:'وزنك المتجه',tWhy:'متوسط يلغي تذبذب الماء والأكل من يوم ليوم، وعليه تُحسب سعراتك.',scaleLast:(v,a)=>`الميزان ${v} كغ، ${a}`,
   wkChg:v=>`${v} كغ هذا الأسبوع`,lost:'نزلت',perWk:'بالأسبوع',due:d=>`تصل الهدف تقريبًا في ${d}`,vsLast:v=>`${v} كغ عن آخر قياس`,sameLast:'نفس آخر قياس',
   chartT:'مسار وزنك',rng:[['30','شهر'],['90','3 أشهر'],['0','الكل']],legScale:'قراءة الميزان',legTrend:'الوزن المتجه',rngChg:v=>`تغيّر وزنك المتجه في هذه الفترة: ${v} كغ`,
@@ -554,7 +558,11 @@ cm:'سم',nTitle:'احتياجك اليومي',kcalDay:'سعرة في اليوم
   bHint:'قِس مرة في الشهر صباحًا: الرقبة تحت تفاحة آدم، والبطن عند السرة وأنت مرتاح.',bNext:d=>`القياس القادم: ${d}`,bGoal:p=>`عند 80 كغ بنفس عضلاتك تكون نسبة دهونك حوالي ${p}٪.`,
   bWaist:'محيط البطن',bLimit:'الحد الصحي 102',bChange:(w,f)=>`منذ أول قياس: البطن ${w} سم، ونسبة الدهون ${f} نقطة.`,bErr:'النسبة تقديرية، وقد تخطئ 3 نقاط زيادة أو نقصًا. المهم هو اتجاهها من شهر لشهر.',bFemale:'حساب نسبة الدهون للنساء يحتاج محيط الورك، ومعادلته لم نتحقق منها بعد. نحفظ قياس البطن فقط.',bAll:'كل القياسات',
 sndT:'الصوت',sndV:['تشغيل','إيقاف'],set:'الإعدادات',langT:'اللغة',themeT:'المظهر',th:['تلقائي','فاتح','داكن'],easy:'وزن مريح',fSets:'مجموعة',fPR:'رقم جديد',fMin:'دقيقة',startW:'البداية'});
-Object.assign(TX.en,{kcalT:'Daily calories',colItem:'Item',colVal:'Value',nAt:d=>`Worked out on ${d}; changes with your weight.`,srcBase:'First measurement',kcalU:'kcal',trendW:'Trend weight',
+Object.assign(TX.en,{rpPeriod:(a,b)=>`${a} to ${b}`,rpSess:'Sessions',rpSets:'Sets',rpTrend:'Trend weight',rpKcal:'Daily calories',rpSince:v=>`${v} kg since the start`,rpPerDay:'a day',
+  rpMix:'Session mix',rpBody:'Body and nutrition',rpPath:'Weight path',rpLog:'All weigh-ins',rpOld:'Old log',rpProf:p=>`${p.sex==='m'?'Male':'Female'}, ${p.age} y, ${p.h} cm, ${p.days} training days`,rpWaist:'Waist',rpNeck:'Neck',rpFoot:'Exported from the workout tracker app.',rpEx:n=>n===1?'1 exercise':`${n} exercises`,
+  rpProg:'Exercise progress',rpProgNote:'Each exercise shows its heaviest set in the first and latest session. Every set is in the Excel file.',rpFirst:'First',rpLast:'Latest',rpBest:'Best',rpChg:'Change',rpLine:'Trend',rpReps:'reps',rpSame:'No change',
+  rpSessN:n=>n===1?'1 session':`${n} sessions`,rpTimes:n=>n===1?'once':`${n} times`,
+kcalT:'Daily calories',colItem:'Item',colVal:'Value',nAt:d=>`Worked out on ${d}; changes with your weight.`,srcBase:'First measurement',kcalU:'kcal',trendW:'Trend weight',
 tNow:'Trend weight',tWhy:'An average that smooths out day-to-day water and food swings. Your calories use it.',scaleLast:(v,a)=>`Scale ${v} kg, ${a.toLowerCase()}`,
   wkChg:v=>`${v} kg this week`,lost:'Lost',perWk:'Per week',due:d=>`You reach the goal around ${d}`,vsLast:v=>`${v} kg vs last weigh-in`,sameLast:'Same as last weigh-in',
   chartT:'Your weight path',rng:[['30','1 month'],['90','3 months'],['0','All']],legScale:'Scale reading',legTrend:'Trend weight',rngChg:v=>`Trend change in this period: ${v} kg`,
@@ -979,28 +987,114 @@ function needRows(){const L=T(),n=needs(),p=n.p,g=v=>`${v} ${L.g}`;
   return [[L.sex,L.sexV[p.sex]],[L.age,p.age],[L.height,p.h],[L.trDays,p.days],[L.job,L.jobV[p.job]],[L.trendW,`${n.W} ${L.kg}`],...(n.bf!=null?[[L.bf,`${Math.round(n.bf)}%`]]:[]),
     [L.kcalT,`${n.kcal.toLocaleString('en')} ${L.kcalU}`],[L.pro,g(n.pro)],[L.fat,g(n.fat)],[L.carb,g(n.carb)],[L.fibre,`${n.fl}–${n.fh} ${L.g}`],[L.water,`${n.water} ${L.litre}`]]}
 function oldRows(){return Object.keys(OLD).map(o=>{const id=HNAME[o];return [EX[id]?nm(EX[id]):o,...OLD[o][1].map(v=>v==='/'?'—':v==='done'?'✓':v??'')]})}
-function reportBody(){
-  const L=T(),ks=Object.keys(S.days).sort().reverse();
-  const tb=(hd,rows)=>`<table><thead><tr>${hd.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  let h=`<h1>${esc(L.repTitle)}</h1><p>${esc(L.exported(fmtD(today())))}</p><h2>${esc(L.sessT)}</h2>`;
-  h+=ks.length?ks.map(k=>{const d=S.days[k];return `<h3>${esc(fmtD(k))} · ${esc(L.days[kindOf(k)]?.[0]||'')}</h3>`+tb([L.colEx,L.colSets],Object.entries(d.ex||{}).filter(([id])=>EX[id]).map(([id,r])=>[nm(EX[id]),r.skip&&!(r.sets||[]).length?reason(r.skip):(r.sets||[]).map(s=>setLabel(EX[id],s)).join('   ·   ')]))}).join(''):`<p>${esc(L.none)}</p>`;
-  h+=`<h2>${esc(L.wT)}</h2>`+tb([L.colDate,L.colW,L.colSrc],wRows().reverse());
-  h+=`<h2>${esc(L.bTitle)}</h2>`+tb([L.colDate,L.neck,L.waist,L.bf+' %',L.colSrc],bodyRows().reverse());
-  h+=`<h2>${esc(L.nTitle)}</h2><p>${esc(L.nAt(fmtD(today())))}</p>`+tb([L.colItem,L.colVal],needRows());
-  h+=`<h2>${esc(L.oldT)}</h2>`+tb([L.ex,...Array.from({length:14},(_,i)=>String(i+1))],oldRows());
-  return h}
+/* one design for the PDF and the backup page: summary first, then body and nutrition, then sessions by day colour */
+const REP_CSS=`@page{size:A4;margin:14mm 13mm 16mm;@bottom-center{content:counter(page);font:600 9pt "Barlow Condensed",sans-serif;color:#8A8F87}}
+.rep{--ink:#15181D;--mute:#6B706A;--line:#E2E4DF;--soft:#F3F4F1;--acc:#FF6A3D;--ok:#1C7A47;--up:#B5401A;font:400 10.5pt/1.55 "Readex Pro",system-ui,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;max-width:820px;margin:24px auto;padding:34px 36px;border-radius:18px}
+.rep *{box-sizing:border-box}.rep .r-n{font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:600;font-variant-numeric:tabular-nums}
+.rep .r-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:14px;border-bottom:3px solid var(--ink)}
+.rep .r-brand{display:flex;align-items:center;gap:8px;font-size:9.5pt;font-weight:500;color:var(--mute)}.rep .r-brand i{width:12px;height:12px;border-radius:3px;background:var(--acc)}
+.rep h1{font:700 23pt/1.15 "Readex Pro",system-ui,sans-serif;margin:6px 0 0}.rep .r-meta{text-align:end;color:var(--mute);font-size:9.5pt;line-height:1.5}.rep .r-meta b{display:block;color:var(--ink);font-weight:500}
+.rep .r-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.rep .r-kpi>div{background:var(--soft);border-radius:12px;padding:10px 12px;break-inside:avoid}
+.rep .r-kpi .r-k{font-size:9pt;color:var(--mute)}.rep .r-kpi .r-v{display:block;font:700 25pt/1.05 "Barlow Condensed",sans-serif;margin-top:2px}.rep .r-kpi .r-v small{font:500 9.5pt "Readex Pro",sans-serif;color:var(--mute);margin-inline-start:3px}
+.rep .r-kpi .r-s{display:block;font-size:8.5pt;color:var(--mute)}.rep .r-kpi .r-s.r-dn{color:var(--ok)}
+.rep .r-mix{margin-top:12px;break-inside:avoid}.rep .r-bar{display:flex;gap:3px;height:9px}.rep .r-bar i{border-radius:4px}
+.rep .r-lg{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:9pt;color:var(--mute)}.rep .r-lg span{display:inline-flex;align-items:center;gap:6px}.rep .r-lg i{width:9px;height:9px;border-radius:3px}.rep .r-lg b{color:var(--ink);font-weight:600}
+.rep h2{display:flex;align-items:center;gap:8px;font:700 13.5pt/1.3 "Readex Pro",sans-serif;margin:26px 0 10px;break-after:avoid}.rep h2:before{content:"";width:6px;height:16px;border-radius:2px;background:var(--acc)}
+.rep .r-two{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;align-items:start}
+.rep .r-pan{background:var(--soft);border-radius:14px;padding:12px 14px;break-inside:avoid}.rep .r-pan+.r-pan{margin-top:10px}
+.rep .r-pan h3{font:500 9.5pt "Readex Pro",sans-serif;color:var(--mute);margin:0 0 6px}
+.rep .r-chart svg{display:block;width:100%;height:auto}
+.rep .r-big{font:700 28pt/1 "Barlow Condensed",sans-serif}.rep .r-big small{font:500 10pt "Readex Pro",sans-serif;color:var(--mute);margin-inline-start:4px}
+.rep .r-mac{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.rep .r-mac div{font-size:8.5pt;color:var(--mute)}.rep .r-mac b{display:block;font:700 14pt/1.2 "Barlow Condensed",sans-serif;color:var(--ink)}
+.rep .r-row{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid var(--line);font-size:9.5pt}.rep .r-row:first-of-type{border-top:0}.rep .r-row span{color:var(--mute)}
+.rep .r-note{font-size:8.5pt;color:var(--mute);margin:6px 0 0}
+.rep .r-wl{columns:2;column-gap:22px;font-size:9.5pt}.rep .r-wr{display:grid;grid-template-columns:1fr auto 46px;gap:8px;align-items:baseline;padding:3px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.rep .r-wr b{font:600 11.5pt "Barlow Condensed",sans-serif}.rep .r-wr em{direction:ltr;unicode-bidi:isolate;font:600 10pt "Barlow Condensed",sans-serif;font-style:normal;text-align:end}.rep .r-dn{color:var(--ok)}.rep .r-up{color:var(--up)}.rep .r-wr small{color:var(--mute);font-size:8pt;margin-inline-start:6px}
+.rep .r-prog{border:1px solid var(--line);border-top:5px solid var(--k);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.rep .r-prog header{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--soft);break-after:avoid}
+.rep .r-prog .r-chip{background:var(--k);color:#1C1408;border-radius:999px;padding:1px 12px;font-size:9.5pt;font-weight:500}.rep .r-prog .r-c{font-size:9pt;color:var(--mute)}
+.rep .r-prog table{width:100%;border-collapse:collapse;font-size:9.5pt}.rep .r-prog thead{display:table-header-group}
+.rep .r-prog th,.rep .r-prog td{position:static;background:none;border:0;white-space:normal;text-align:start;font-variant-numeric:tabular-nums}.rep .r-prog th{font-weight:500;font-size:8.5pt;color:var(--mute);text-align:start;padding:6px 8px 4px;border-bottom:1px solid var(--line)}
+.rep .r-prog td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:middle}.rep .r-prog tr{break-inside:avoid}
+.rep .r-prog td:first-child{padding-inline-start:12px;font-weight:500}.rep .r-prog td small{display:block;font-weight:400;font-size:8pt;color:var(--mute);line-height:1.3}
+.rep .r-prog .r-set{direction:ltr;unicode-bidi:isolate;display:inline-block;padding:0 7px;border-radius:6px;background:var(--soft);font:600 11pt/1.6 "Barlow Condensed",sans-serif;white-space:nowrap}
+.rep .r-prog .r-dif b,.rep .r-prog .r-dif small{font-weight:700;white-space:nowrap}.rep .r-prog .r-dif bdi{direction:ltr;unicode-bidi:isolate;font-family:"Barlow Condensed",sans-serif}.rep .r-prog .r-dif b{display:block;font-size:11.5pt}.rep .r-prog .r-dif small{font-size:9.5pt}
+.rep .r-prog .r-dif .r-gain{color:var(--ok)}.rep .r-prog .r-dif .r-loss{color:var(--up)}.rep .r-flat{color:var(--mute)}.rep .r-prog .r-dif small{font-size:9pt;font-weight:600}.rep .r-prog{break-inside:avoid}.rep .r-prog table{table-layout:fixed}.rep .r-prog th:nth-child(1){width:32%}.rep .r-prog th:nth-child(2),.rep .r-prog th:nth-child(3),.rep .r-prog th:nth-child(4),.rep .r-prog th:nth-child(5){width:13.5%}.rep .r-prog .r-sp{width:96px;text-align:center}
+.rep .r-foot{margin-top:22px;padding-top:8px;border-top:1px solid var(--line);font-size:8pt;color:var(--mute)}
+.rep .r-empty{color:var(--mute)}
+@media print{.rep{max-width:none;margin:0;padding:0;border-radius:0}}
+@media (max-width:640px){.rep{margin:0;border-radius:0;padding:20px 16px}.rep .r-kpi{grid-template-columns:1fr 1fr}.rep .r-two{grid-template-columns:1fr}.rep .r-wl{columns:1}.rep .r-top{flex-wrap:wrap}.rep .r-prog .r-sp,.rep .r-prog th:nth-child(4),.rep .r-prog td:nth-child(4){display:none}.rep .r-prog td,.rep .r-prog th{padding:6px 5px}.rep .r-prog table{font-size:9pt;table-layout:auto}.rep .r-prog th{width:auto!important}}`;
+const KCOL={push:'#FF6A3D',pull:'#5AA9FF',legs:'#FFC933',rest:'#45D08A'};
+function repSet(e,s){const L=T();if(e.t==='w')return fmtN(s.w)+' × '+s.r;if(e.t==='r')return s.r+'×';return (e.t==='t2'?(s.side==='L'?L.sideLs:L.sideRs)+' ':'')+s.s+' '+L.sec}
+function repChart(ws){if(ws.length<2)return '';const ts=trendS(ws),W=460,H=210,pl=34,pr=30,pt=14,pb=26,a=ts[0].d,days=Math.max(1,diffD(a,ts.at(-1).d));
+  let lo=Math.min(...ts.map(p=>Math.min(p.v,p.t))),hi=Math.max(...ts.map(p=>Math.max(p.v,p.t)));const sg=GOAL>=lo-2;if(sg)lo=Math.min(lo,GOAL);lo=Math.floor(lo-.3);hi=Math.ceil(hi+.3);
+  const X=d=>pl+diffD(a,d)/days*(W-pl-pr),Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb),st=Math.max(1,Math.round((hi-lo)/4)),f='font-family="Barlow Condensed,sans-serif" font-size="15" fill="#6B706A"';
+  let g='';for(let v=hi;v>=lo;v-=st)g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E2E4DF"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" ${f}>${v}</text>`;
+  if(sg)g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(GOAL)}" y2="${Y(GOAL)}" stroke="#1C7A47" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${W-pr+5}" y="${Y(GOAL)+4}" font-family="Barlow Condensed,sans-serif" font-size="15" fill="#1C7A47">${GOAL}</text>`;
+  const l=ts.map(p=>X(p.d).toFixed(1)+','+Y(p.t).toFixed(1)).join(' L');
+  g+=`<path d="M${X(a)},${H-pb} L${l} L${X(ts.at(-1).d)},${H-pb}Z" fill="#FF6A3D" opacity=".09"/>`+ts.map(p=>`<circle cx="${X(p.d).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="2.6" fill="#9A9E97"/>`).join('')+`<path d="M${l}" fill="none" stroke="#FF6A3D" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const lab=k=>esc(parse(k).toLocaleDateString(T().loc,{day:'numeric',month:'short'}));
+  g+=`<text x="${pl}" y="${H-6}" ${f}>${lab(a)}</text><text x="${W-pr}" y="${H-6}" text-anchor="end" ${f}>${lab(ts.at(-1).d)}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" direction="ltr" role="img" aria-label="${esc(T().rpPath)}">${g}</svg>`}
+/* the session's top set: heaviest weight (then most reps), most reps, or longest hold */
+const repM=(e,s)=>e.t==='w'?s.w*1000+s.r:e.t==='r'?s.r:s.s;
+const repV=(e,s)=>e.t==='w'?s.w:e.t==='r'?s.r:s.s;
+function repSpark(vs,col){if(vs.length<2)return '';const W=86,H=24,lo=Math.min(...vs),hi=Math.max(...vs),X=i=>2+i/(vs.length-1)*(W-6),Y=v=>hi===lo?H/2:3+(hi-v)/(hi-lo)*(H-6);
+  const pts=vs.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ');
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" direction="ltr" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(vs.length-1).toFixed(1)}" cy="${Y(vs.at(-1)).toFixed(1)}" r="2.8" fill="${col}"/></svg>`}
+function repProg(){
+  const L=T(),order=Object.keys(EX),by={},sd=k=>esc(fmtD(k,{day:'numeric',month:'short'}));
+  Object.keys(S.days).sort().forEach(k=>Object.entries(S.days[k].ex||{}).forEach(([id,r])=>{const e=EX[id],ss=r.sets||[];if(!e||!ss.length)return;
+    const top=ss.reduce((a,s)=>repM(e,s)>repM(e,a)?s:a);(by[id]=by[id]||{id,e,kd:PLAN_OF[id]||kindOf(k)||'push',ss:[]}).ss.push({k,top})}));
+  const sign=v=>(v>0?'+':'−')+fmtN(Math.abs(+v.toFixed(2)));
+  const dif=(e,a,b)=>{const out=[],cl=v=>v>0?'r-gain':'r-loss';
+    if(e.t==='w'){const dw=b.w-a.w,dr=b.r-a.r;if(dw)out.push(`<b class="${cl(dw)}"><bdi>${sign(dw)}</bdi> ${esc(L.kg)}</b>`);if(dr)out.push(`<small class="${cl(dr)}"><bdi>${sign(dr)}</bdi> ${esc(L.rpReps)}</small>`)}
+    else{const v=e.t==='r'?b.r-a.r:b.s-a.s;if(v)out.push(`<b class="${cl(v)}"><bdi>${sign(v)}</bdi> ${esc(e.t==='r'?L.rpReps:L.sec)}</b>`)}
+    return out.length?out.join(''):`<span class="r-flat">${esc(L.rpSame)}</span>`};
+  return ['push','pull','legs','rest'].map(kd=>{const rows=Object.values(by).filter(x=>x.kd===kd).sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));if(!rows.length)return '';
+    const nS=Object.keys(S.days).filter(k=>(kindOf(k)||'push')===kd).length,col=KCOL[kd]||KCOL.push;
+    return `<section class="r-prog" style="--k:${col}"><header><span class="r-chip">${esc(L.days[kd]?.[0]||kd)}</span><span class="r-c">${esc(L.rpSessN(nS))}</span></header>
+     <table><thead><tr><th>${esc(L.ex)}</th><th>${esc(L.rpFirst)}</th><th>${esc(L.rpLast)}</th><th>${esc(L.rpBest)}</th><th>${esc(L.rpChg)}</th><th class="r-sp">${esc(L.rpLine)}</th></tr></thead><tbody>
+     ${rows.map(x=>{const f=x.ss[0],l=x.ss.at(-1),best=x.ss.reduce((a,s)=>repM(x.e,s.top)>repM(x.e,a.top)?s:a);
+       return `<tr><td>${esc(nm(x.e))}<small>${esc(L.rpTimes(x.ss.length))}</small></td><td><span class="r-set">${esc(repSet(x.e,f.top))}</span><small>${sd(f.k)}</small></td><td><span class="r-set">${esc(repSet(x.e,l.top))}</span><small>${sd(l.k)}</small></td><td><span class="r-set">${esc(repSet(x.e,best.top))}</span></td><td class="r-dif">${x.ss.length>1?dif(x.e,f.top,l.top):'<span class="r-flat">—</span>'}</td><td class="r-sp">${repSpark(x.ss.map(s=>repV(x.e,s.top)),col)}</td></tr>`}).join('')}</tbody></table></section>`}).join('')}
+function reportBody(){  const L=T(),ks=Object.keys(S.days).sort().reverse(),ws=wSeries(),n=needs(),p=n.p,bs=bodyAll(),b=bs.at(-1),fd=k=>fmtD(k,{day:'numeric',month:'long',year:'numeric'});
+  const nSets=ks.reduce((a,k)=>a+setsOn(k),0),mix={};ks.forEach(k=>{const kd=kindOf(k)||'push';mix[kd]=(mix[kd]||0)+1});
+  const chg=n.W-START,sgnS=v=>(v>0?'+':v<0?'−':'')+fmtN(Math.abs(+v.toFixed(1)));
+  let h=`<div class="rep"><header class="r-top"><div><div class="r-brand"><i></i>${esc(L.rpFoot.replace(/[.。]$/,''))}</div><h1>${esc(L.repTitle)}</h1></div>
+   <div class="r-meta">${ks.length?`<b>${esc(L.rpPeriod(fd(ks.at(-1)),fd(ks[0])))}</b>`:''}${esc(L.exported(fmtD(today())))}</div></header>
+  <section class="r-kpi"><div><span class="r-k">${esc(L.rpSess)}</span><span class="r-v">${ks.length}</span></div>
+   <div><span class="r-k">${esc(L.rpSets)}</span><span class="r-v">${nSets}</span></div>
+   <div><span class="r-k">${esc(L.rpTrend)}</span><span class="r-v">${fmtN(n.W)}<small>${esc(L.kg)}</small></span><span class="r-s ${chg<0?'r-dn':''}">${esc(L.rpSince(sgnS(chg)))}</span></div>
+   <div><span class="r-k">${esc(L.rpKcal)}</span><span class="r-v">${n.kcal.toLocaleString('en')}</span><span class="r-s">${esc(L.kcalU)} ${esc(L.rpPerDay)}</span></div></section>`;
+  if(ks.length)h+=`<div class="r-mix"><div class="r-bar">${['push','pull','legs','rest'].filter(k=>mix[k]).map(k=>`<i style="flex:${mix[k]};background:${KCOL[k]}"></i>`).join('')}</div><div class="r-lg">${['push','pull','legs','rest'].filter(k=>mix[k]).map(k=>`<span><i style="background:${KCOL[k]}"></i>${esc(L.days[k]?.[0]||k)} <b class="r-n">${mix[k]}</b></span>`).join('')}</div></div>`;
+  /* body and nutrition */
+  const pc=[n.pro*4,n.fat*9,n.carb*4];
+  h+=`<h2>${esc(L.rpBody)}</h2><div class="r-two"><div><div class="r-pan r-chart"><h3>${esc(L.rpPath)}</h3>${repChart(ws)}<div class="r-lg"><span><i style="background:#9A9E97;border-radius:50%"></i>${esc(L.legScale)}</span><span><i style="background:#FF6A3D"></i>${esc(L.legTrend)}</span><span><i style="background:#1C7A47"></i>${esc(L.legGoal)} ${GOAL}</span></div></div>
+   ${b?`<div class="r-pan"><h3>${esc(L.bTitle)}</h3>${n.bf!=null?`<div class="r-big"><bdi>${Math.round(n.bf)}%</bdi><small>${esc(L.bf)}</small></div>`:''}<div class="r-row" style="margin-top:6px"><span>${esc(L.rpWaist)}</span><b class="r-n">${fmtN(b.w)} ${esc(L.cm)}</b></div><div class="r-row"><span>${esc(L.rpNeck)}</span><b class="r-n">${fmtN(b.n)} ${esc(L.cm)}</b></div>${bs.length>1?bs.slice(0,-1).reverse().map(e=>`<div class="r-row"><span>${esc(fmtD(e.d,{day:'numeric',month:'short',year:'numeric'}))}</span><b class="r-n">${fmtN(e.w)} · ${fmtN(e.n)}${p.sex==='m'?` · ${Math.round(navy(e.n,e.w,p.h))}%`:''}</b></div>`).join(''):''}</div>`:''}</div>
+   <div><div class="r-pan"><h3>${esc(L.nTitle)}</h3><div class="r-big">${n.kcal.toLocaleString('en')}<small>${esc(L.kcalU)}</small></div>
+    <div class="r-bar" style="margin-top:8px">${pc.map((v,i)=>`<i style="flex:${v};background:${['#FF6A3D','#15181D','#9A9E97'][i]}"></i>`).join('')}</div>
+    <div class="r-mac">${[[L.pro,n.pro],[L.fat,n.fat],[L.carb,n.carb]].map(([k,v])=>`<div>${esc(k)}<b>${v} ${esc(L.g)}</b></div>`).join('')}</div>
+    <div class="r-row" style="margin-top:8px"><span>${esc(L.fibre)}</span><b class="r-n">${n.fl}–${n.fh} ${esc(L.g)}</b></div><div class="r-row"><span>${esc(L.water)}</span><b class="r-n">${n.water} ${esc(L.litre)}</b></div>
+    <p class="r-note">${esc(L.rpProf(p))}. ${esc(L.nAt(fmtD(today())))}</p></div>
+</div></div>`;
+  /* weigh-ins, two columns, newest first, with the change from the one before */
+  h+=`<h2>${esc(L.rpLog)}</h2><div class="r-wl">${ws.map((w,i)=>{const d=i?num(w.v-ws[i-1].v):0;return `<div class="r-wr"><span>${esc(fmtD(w.d,{day:'numeric',month:'short',year:'numeric'}))}${S.weights[w.d]==null?`<small>${esc(L.rpOld)}</small>`:''}</span><b>${fmtN(w.v)}</b><em class="${d<0?'r-dn':d>0?'r-up':''}">${i&&d?sgnS(d):''}</em></div>`}).reverse().join('')}</div>`;
+  /* progress: one row per exercise, grouped by day, first and last session side by side; every set stays in the Excel file */
+  h+=`<h2>${esc(L.rpProg)}</h2>`+(ks.length?repProg():`<p class="r-empty">${esc(L.none)}</p>`)+`<p class="r-note">${esc(L.rpProgNote)}</p>`;
+  return h+`<p class="r-foot">${esc(L.rpFoot)}</p></div>`}
 function dl(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast(T().expDone)}
 const bk=()=>({...S,profile:jget('wt-profile'),body:jget('wt-body')});
 function expHTML(){
   const L=T(),json=JSON.stringify(bk()).replace(/</g,'\\u003c');
-  const doc=`<!DOCTYPE html><html lang="${LANG}" dir="${LANG==='ar'?'rtl':'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(L.repTitle)} ${stamp()}</title><style>body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;max-width:900px;margin:0 auto;padding:16px;line-height:1.5;color:#15181D;background:#fff}h1{font-size:24px}h2{font-size:19px;margin-top:28px;border-bottom:2px solid #FF6A3D;padding-bottom:4px}h3{font-size:15px;margin:16px 0 4px}table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:8px}th,td{border:1px solid #ccc;padding:5px 8px;text-align:start;vertical-align:top}th{background:#f3f4f2}td{font-variant-numeric:tabular-nums}div.x{overflow-x:auto}</style></head><body>${reportBody().replace(/<table>/g,'<div class="x"><table>').replace(/<\/table>/g,'</table></div>')}<script type="application/json" id="wt-backup">${json}<\/script></body></html>`;
+  const doc=`<!DOCTYPE html><html lang="${LANG}" dir="${LANG==='ar'?'rtl':'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(L.repTitle)} ${stamp()}</title><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet"><style>body{margin:0;background:#E9EBE6}${REP_CSS}</style></head><body>${reportBody()}<script type="application/json" id="wt-backup">${json}<\/script></body></html>`;
   dl(new Blob([doc],{type:'text/html'}),`${L.fileName}-${stamp()}.html`)}
 function expPDF(){
   let p=$('print');if(!p){p=document.createElement('div');p.id='print';document.body.appendChild(p)}
-  p.innerHTML=reportBody();p.dir=LANG==='ar'?'rtl':'ltr';
+  p.innerHTML=`<style>${REP_CSS}</style>`+reportBody();p.dir=LANG==='ar'?'rtl':'ltr';
   const t=document.title;document.title=`${T().fileName}-${stamp()}`;
   const done=()=>{document.title=t;p.innerHTML='';removeEventListener('afterprint',done)};addEventListener('afterprint',done);
-  setTimeout(()=>window.print(),50)}
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>window.print(),60))}
 /* minimal .xlsx writer: stored (uncompressed) zip of SpreadsheetML parts */
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 function crc32(b){let c=-1;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^-1)>>>0}
@@ -1023,7 +1117,7 @@ function expXLSX(){
     [L.wT,[[L.colDate,L.colW,L.colSrc],...wRows()],[12,12,18]],
     [L.bTitle,[[L.colDate,L.neck,L.waist,L.bf+' %',L.colSrc],...bodyRows()],[12,14,14,14,18]],
     [L.nTitle,[[L.colItem,L.colVal],...needRows()],[26,20]],
-    [L.oldT.slice(0,31),[[L.ex,...Array.from({length:14},(_,i)=>L.week(i+1))],...oldRows()],[30,...Array(14).fill(10)]]];
+  ];
   const NS='http://schemas.openxmlformats.org',X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
   const files=[
     {name:'[Content_Types].xml',text:`${X}<Types xmlns="${NS}/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sh.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`},

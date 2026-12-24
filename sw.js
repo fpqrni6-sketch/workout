@@ -1,4 +1,4 @@
-const V='wt-A81F9E425D';
+const V='wt-A81F9E425D-2';
 const FILES=[
   './',
   'index.html',
@@ -53,7 +53,7 @@ self.addEventListener('fetch',e=>{
   const u=new URL(r.url);
   if(u.origin===location.origin){
     // page: network first so updates arrive, cached copy when offline
-    if(r.mode==='navigate'){e.respondWith(fetch(r).then(res=>{const c=res.clone();caches.open(V).then(x=>x.put('index.html',c));return res}).catch(()=>caches.match('index.html')));return}
+    if(r.mode==='navigate'){const home=u.pathname===new URL('./',location).pathname||u.pathname.endsWith('/index.html'),k=home?'index.html':u.pathname;e.respondWith(fetch(r).then(res=>{if(res.ok){const c=res.clone();e.waitUntil(caches.open(V).then(x=>x.put(k,c)))}return res}).catch(()=>caches.match(k).then(m=>m||Response.error())));return}
     e.respondWith(caches.match(r,{ignoreSearch:true}).then(m=>m||fetch(r)));return;
   }
   if(/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)){

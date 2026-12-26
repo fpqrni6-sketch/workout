@@ -375,7 +375,7 @@ nav.tabs .in{grid-template-columns:repeat(5,minmax(0,1fr))}nav.tabs .ic{width:54
 .mr{display:grid;grid-template-columns:58px minmax(0,1fr) 112px;align-items:center;gap:12px;min-height:44px;border-top:1px solid var(--line);font-size:15px}
 .mr .q{font-size:14px;color:var(--mute);white-space:nowrap}.mr .q b{font:700 24px/1 var(--fig);color:var(--ink)}.mr .mt{height:8px;border-radius:4px;margin:0}.mr .mt u{border-radius:4px}
 .mt{display:block;height:6px;border-radius:3px;background:var(--card2);margin-top:6px;overflow:hidden}.mt u{display:block;height:100%;border-radius:3px;background:var(--acc)}
-.mt.m1b u,.mt.m2b u{background:var(--ink)}
+.mt.m1b u,.mt.m2b u,.mt.m3b u{background:var(--ink)}
 .ml .val{font-size:28px}
 .ml .t>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
 .ml .acts{margin:8px 0 0;gap:8px}.ml .acts .ghost{color:var(--ink);background:var(--card2)}
@@ -429,6 +429,14 @@ nav.tabs .in{grid-template-columns:repeat(5,minmax(0,1fr))}nav.tabs .ic{width:54
 .box .mf .mcs{font-size:14px;margin:8px 4px 10px}
 .mf .go{min-height:58px}.mf .go:disabled{background:var(--card2);color:var(--mute);cursor:default}
 @media(max-width:375px){.mf .tot .big{font-size:38px}.mr{grid-template-columns:52px minmax(0,1fr) 100px;gap:8px}.ing .stp>button{width:44px}.ing .out{width:68px}.ing .out b{font-size:27px}.cgr button,.tl3 button{font-size:13px}nav.tabs a{font-size:12px}}
+.frf{margin-top:14px;padding:14px 16px;border-radius:20px;background:var(--card2)}.frf .top{display:flex;align-items:center;gap:12px}.frf b{flex:1;font-size:17px;font-weight:500;line-height:1.4}.frf small{display:block;font-size:14px;font-weight:400;color:var(--mute)}.frf button{min-height:44px;padding:0 6px;border:0;background:none;color:var(--acctx);font-size:15px;font-weight:500}.box .mb .frf p{margin:8px 0 0;font-size:14px;color:var(--mute)}.fr em{font-style:normal}.fr em.raw{color:var(--ink);font-weight:500}
+.dayc .fbn{margin:4px 0 6px;font-size:13px;line-height:1.6;color:var(--mute)}
+.phc{margin-top:16px;padding:14px;border-radius:20px;background:var(--card2)}.box .mb .phc>p:not(.hint){margin:0 4px 12px;font-size:15px;line-height:1.6;color:var(--ink)}.box .mb .phc>p.er{color:var(--bad)}
+.ph2{display:flex;gap:8px}.ph1{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 14px;border:0;border-radius:18px;background:var(--acc);color:var(--onacc);font-size:17px;font-weight:700}.ph1 svg{width:22px;height:22px;flex:none}.ph1.q{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--edge);font-size:16px;font-weight:500}.ph1:active{transform:scale(.98)}.mb:has(.phi){scroll-padding-top:calc(32vh + 36px)}.ph2 .ghost{flex:none;min-height:56px;margin:0;padding:0 14px;color:var(--ink);background:var(--card)}
+.phb{height:8px;margin:0 4px;border-radius:4px;background:var(--line);overflow:hidden}.phb u{display:block;height:100%;background:var(--acc);transition:width .3s}
+.phi{position:sticky;top:-4px;z-index:2;max-height:32vh;margin-top:12px;overflow:auto;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 10px 14px -8px var(--card)}.phi img{display:block;width:100%;height:auto}
+.pf label>span{display:flex;justify-content:space-between;gap:8px}.pf em{font-style:normal;font-weight:700;color:var(--acctx)}.pf .dbt input{border-color:var(--acc);background:var(--accbg);box-shadow:inset 0 0 0 1px var(--acc)}
+.msrc.more summary{font-size:15px;font-weight:500;color:var(--ink)}.msrc.more .pf{margin-top:4px}.box .mb .msrc.more>p{margin:10px 0 0;font-size:14px;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -654,13 +662,13 @@ cm:'cm',nTitle:'Your daily needs',kcalDay:'kcal a day',pro:'Protein',fat:'Fat',c
 sndT:'Sound',sndV:['On','Off'],set:'Settings',langT:'Language',themeT:'Theme',th:['Auto','Light','Dark'],easy:'Comfortable',fSets:'sets',fPR:'new records',fMin:'minutes',startW:'Start'});
 /* meals: all text sits under one name (ml), so it can never replace an existing text */
 TX.ar.ml={title:'الوجبات',left:'سعرة باقية لك اليوم',over:'سعرة فوق هدف اليوم',leftP:'سعرة تحت هدف ذلك اليوم',overP:'سعرة فوق هدف ذلك اليوم',kc:'سعرة',g:'غ',of:v=>`من ${v}`,
-  ateL:(a,b)=>`أكلت ${a} من ${b} سعرة`,pro:'بروتين',fat:'دهون',carb:'نشويات',
+  ateL:(a,b)=>`أكلت ${a} من ${b} سعرة`,pro:'بروتين',fat:'دهون',carb:'نشويات',fib:'ألياف',fibX:n=>`الألياف أكثر من هذا قليلًا، فبعض أكلات اليوم (${n}) لا نعرف أليافها.`,
   today:'اليوم',yest:'أمس',prev:'اليوم السابق',next:'اليوم التالي',back:'ارجع إلى اليوم',dayL:(d,a,b)=>a?`${d}، ${a} من ${b} سعرة`:`${d}، لا توجد وجبات`,
   mealsT:'وجبات اليوم',mealsD:'وجبات هذا اليوم',none:'لم تسجّل أي وجبة اليوم. ضع الصحن على الميزان، صفّره، ثم اضغط أضف وجبة.',
   macs:(p,f,c)=>`بروتين ${p} غ، دهون ${f} غ، نشويات ${c} غ.`,range:(a,b)=>`بسبب الزيت، السعرات بين ${a} و${b}.`,edit:'تعديل',again:'كرّرها',del:'حذف',deld:'حُذفت الوجبة',
   types:{b:'فطور',l:'غداء',d:'عشاء',s:'خفيفة'},st:{c:'مطبوخ',r:'نيء',n:'جاهز',m:'طبختي'},est:'تقديري',oils:{n:'بدون زيت',s:'مقلّب بزيت',u:'لا أعرف'},oilQ:'زيت محتمل',oilS:'زيت الطبخ',
   newRec:'طبخة جديدة',scan:'منتج بالباركود',scCam:'صورة الكاميرا',scAim:'ضع الباركود داخل الإطار. يُقرأ تلقائيًا.',scOn:'شغّل الكاميرا',scDeny:'الكاميرا غير مسموح بها. اكتب الرقم الذي تحت الباركود.',scNo:'القراءة بالكاميرا غير متاحة هنا. اكتب الرقم الذي تحت الباركود.',scCode:'رقم الباركود',scH:'يحتاج إلى إنترنت أول مرة فقط. بعد الحفظ يتعرّف التطبيق على المنتج وحده.',scGo:'ابحث عن المنتج',scBusy:'جارٍ البحث…',scBad:'الرقم غير صحيح. راجعه من العبوة.',scErr:'لم نصل إلى قاعدة المنتجات. تأكد من الإنترنت ثم حاول مرة أخرى.',
-  scN:{off:'وجدنا المنتج. الأرقام كتبها متطوعون، فقارنها بالملصق قبل الحفظ.',part:'وجدنا المنتج، لكن سعراته غير مسجّلة. أكملها من الملصق.',none:'المنتج غير موجود في القاعدة. اكتب أرقام الملصق مرة واحدة، وسيعرفه التطبيق في المرة القادمة.'},newFood:'طعام جديد من الملصق',newFoodS:'اكتب أرقام العبوة مرة واحدة',editX:n=>`تعديل ${n}`,
+  scN:{off:'وجدنا المنتج. الأرقام كتبها متطوعون، فقارنها بالملصق قبل الحفظ.',part:'وجدنا المنتج، لكن سعراته غير مسجّلة. أكملها من الملصق.',none:'المنتج غير موجود في القاعدة. أكمله مرة واحدة هنا، وسيعرفه التطبيق في المرة القادمة.'},newFood:'طعام جديد من الملصق',newFoodS:'اكتب أرقام العبوة مرة واحدة',editX:n=>`تعديل ${n}`,
   add:'أضف وجبة',resume:'أكمل الوجبة',resumeR:'أكمل الطبخة',mNew:'وجبة جديدة',mEdit:'تعديل الوجبة',rNew:'طبخة جديدة',rEdit:'تعديل الطبخة',
   scale:'الميزان',zero:'أصفّره كل مرة',sum:'أتركه يجمع',zeroS:'صفّر الميزان قبل كل مكوّن، ثم اكتب وزنه كما ستأكله.',sumS:'أضف كل مكوّن فوق الذي قبله، واكتب الرقم الظاهر. التطبيق يطرح عنك.',
   rName:'اسم الطبخة',rPh:'مثل: كبسة البيت',rHint:'زِن كل مكوّن قبل الطبخ، ولا تنسَ الزيت.',wt:'الوزن (غ)',read:'قراءة الميزان (غ)',less:n=>`انقص ${n}`,more:n=>`زد ${n}`,rm:n=>`احذف ${n}`,
@@ -670,20 +678,21 @@ TX.ar.ml={title:'الوجبات',left:'سعرة باقية لك اليوم',over
   proG:v=>`بروتين ${v} غ`,btw:(a,b)=>`بين ${a} و${b}`,per:'سعرة لكل 100 غ',whole:'الطبخة كلها',save:'سجّل الوجبة',saveE:'احفظ التعديل',saveR:'احفظ الطبخة',saved:'سُجّلت الوجبة',savedE:'حُفظ التعديل',savedR:'حُفظت الطبخة. زِن حصتك الآن',
   recN:n=>`طبخة ${n}`,delR:'احذف الطبخة',deldR:'حُذفت الطبخة',delF:'احذف الطعام',deldF:'حُذف الطعام',keepS:'وجباتك القديمة لا تتغير.',closed:'أُغلقت بدون حفظ',reopen:'ارجع لها',
   ffNew:'طعام جديد',ffEdit:'تعديل الطعام',ffN:'اسم الطعام',ffPh:'مثل: لبن قليل الدسم',ffPer:'أرقام الملصق مكتوبة',ffP:{100:'لكل 100 غ أو مل',sv:'لكل حصة'},ffSv:'وزن الحصة (غ أو مل)',ffK:'السعرات (kcal)',ffSt:'كيف ستزنه؟',ffStV:{n:'كما يؤكل',r:'نيء أو جاف'},
-  ffStS:{n:'مثل اللبن والخبز والجبن. يظهر لك عند تسجيل الوجبات.',r:'مثل المكرونة الجافة واللحم النيء. يظهر لك عند حساب طبخة كاملة.'},ffBlank:'أي خانة تتركها فارغة تُحسب صفرًا.',ffSave:'احفظ الطعام',ffSaved:'حُفظ الطعام',
+  ffStS:{n:'مثل اللبن والخبز والجبن. يظهر لك عند تسجيل الوجبات.',r:'مثل المكرونة الجافة واللحم النيء. يظهر لك عند حساب طبخة كاملة.'},tbT:'هل على العبوة جدول القيم الغذائية؟',tbV:['عليها جدول','بدون جدول'],pkT:'ما نوع المنتج؟',pkS:'اختر الأقرب له، ونأخذ أرقامه من قائمة التطبيق. القيم رسمية لكنها عامة، وليست خاصة بهذه الشركة.',pkL:'اختر من القائمة',pkPh:'مثل: صدور دجاج إنتاج',pkNo:'اختر نوع المنتج من القائمة',pkR:'زِنه نيئًا قبل الطبخ وبدون العظم. إذا طبخته بزيت، أضف الزيت من القائمة.',pkC:'زِنه بعد الطبخ وبدون العظم. إذا طبخته بزيت، أضف الزيت من القائمة.',pkA:'زِنه كما تأكله.',wtR:'الوزن قبل الطبخ (غ)',ffBlank:'أي خانة تتركها فارغة تُحسب صفرًا.',ffSave:'احفظ الطعام',ffSaved:'حُفظ الطعام',
   ffNoN:'اكتب اسم الطعام',ffNoK:'اكتب السعرات من الملصق',ffNoS:'اكتب وزن الحصة',ffMax:'السعرات أعلى من الممكن. أعلى رقم لأي طعام هو 900 لكل 100 غ.',ffMac:'مجموع البروتين والدهون والنشويات أكبر من وزن الطعام. راجع الأرقام.',
   ffKj:v=>`يبدو أن هذا الرقم بالكيلوجول. السعرات المتوقعة حوالي ${v}.`,ffOff:v=>`من البروتين والدهون والنشويات نتوقع حوالي ${v} سعرة. راجع الأرقام، ثم احفظ إذا كانت مطابقة للملصق.`,
   src:'مصادر القيم: <a href="https://fdc.nal.usda.gov/">قاعدة وزارة الزراعة الأمريكية</a>، و<a href="https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid">القاعدة البريطانية</a> لأرز البسمتي بموجب <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">رخصة الحكومة المفتوحة</a>، و<a href="https://www.frontiersin.org/articles/10.3389/fnut.2025.1658078/full">دراسة منشورة في 2025</a> للأكلات السعودية بموجب <a href="https://creativecommons.org/licenses/by/4.0/">رخصة المشاع الإبداعي</a>. أرقام الباركود من <a href="https://world.openfoodfacts.org">قاعدة المنتجات المفتوحة</a> بموجب <a href="https://opendatacommons.org/licenses/odbl/1-0/">رخصة قواعد البيانات المفتوحة</a>. القيم مقرّبة.',
-  xMeals:'الوجبات',xFoods:'طبخاتي وأطعمتي',xMeal:'الوجبة',xFood:'الطعام',xSt:'الحالة',xG:'الوزن (غ)',xK:'السعرات',xP:'البروتين (غ)',xF:'الدهون (غ)',xC:'النشويات (غ)',xKind:'النوع',xName:'الاسم',xCw:'وزن الطبخة (غ)',xRec:'طبخة',xUsr:'طعام',x100:s=>`${s} لكل 100 غ`,
+  xMeals:'الوجبات',xFoods:'طبخاتي وأطعمتي',xMeal:'الوجبة',xFood:'الطعام',xSt:'الحالة',xG:'الوزن (غ)',xK:'السعرات',xP:'البروتين (غ)',xF:'الدهون (غ)',xC:'النشويات (غ)',xFi:'الألياف (غ)',xSa:'دهون مشبعة (غ)',xSu:'سكريات (غ)',xNa:'صوديوم (ملغ)',more1:'تفاصيل أكثر',moreS:'تُحفظ مع المنتج فقط، ولا تدخل في حساب اليوم.',ffSat:'الدهون المشبعة أكبر من الدهون الكلية. راجع الرقمين، وإذا كانا مكتوبين كذا فالخطأ من الملصق نفسه.',ffSug:'السكريات أكبر من النشويات. راجع الرقمين.',
+  phT:'صوّر الجدول',phPick:'من الصور',phAgain:'أعد التصوير',phS:'قرّب الجوال حتى يملأ الجدول الصورة، وثبّت يدك. الصورة تُقرأ داخل جوالك ولا تُحفظ. أول مرة تُحمّل أداة القراءة (7 ميجابايت).',phImg:'صورة الجدول',phB:{get:'نجهّز أداة القراءة…',find:'نبحث عن الجدول…',read:'نقرأ الأرقام أكثر من مرة…'},phB1:'قد تأخذ نصف دقيقة على الجوال.',phAll:'قرأنا الجدول. قارن الأرقام بالصورة ثم احفظ.',phSome:n=>`قرأنا الجدول، لكن لسنا متأكدين من ${n===1?'خانة واحدة':n===2?'خانتين':n<11?n+' خانات':n+' خانة'}. راجع الملوّن من الصورة.`,phBad:'الجدول ناقص أو غير واضح في الصورة. الأفضل أن تعيد التصوير، أو أكمل الخانات الملوّنة بنفسك.',phChk:'راجعه',phAsk:()=>'راجع الخانات الملوّنة من الصورة أولًا',phWait:'انتظر حتى تنتهي القراءة',phF:{none:'لم نقدر نقرأ الجدول. قرّب الجوال، وتأكد أن الجدول كامل وبدون لمعة، ثم أعد التصوير. ويمكنك كتابة الأرقام بنفسك.',net:'لم نقدر نحمّل أداة القراءة. تحتاج إلى إنترنت أول مرة فقط.',pic:'لم نقدر نفتح هذه الصورة. جرّب صورة ثانية.'},xKind:'النوع',xName:'الاسم',xCw:'وزن الطبخة (غ)',xRec:'طبخة',xUsr:'طعام',x100:s=>`${s} لكل 100 غ`,
   rDays:'أيام مسجّلة',rCount:'الوجبات',rAvgK:'متوسط السعرات',rAvgP:'متوسط البروتين',rGoal:v=>`الهدف ${v}`,rDay:'سعرات كل يوم، آخر 30 يومًا',rNote:'المتوسط للأيام المسجّلة فقط، بدون اليوم الحالي لأنه لم يكتمل. تفاصيل كل وجبة في ملف Excel.'};
 TX.en.ml={title:'Meals',left:'kcal left today',over:"kcal over today's goal",leftP:"kcal under that day's goal",overP:"kcal over that day's goal",kc:'kcal',g:'g',of:v=>`of ${v}`,
-  ateL:(a,b)=>`Ate ${a} of ${b} kcal`,pro:'Protein',fat:'Fat',carb:'Carbs',
+  ateL:(a,b)=>`Ate ${a} of ${b} kcal`,pro:'Protein',fat:'Fat',carb:'Carbs',fib:'Fibre',fibX:n=>`Fibre is a little higher than this: we have no fibre value for some of the day's foods (${n}).`,
   today:'Today',yest:'Yesterday',prev:'Previous day',next:'Next day',back:'Back to today',dayL:(d,a,b)=>a?`${d}, ${a} of ${b} kcal`:`${d}, no meals`,
   mealsT:"Today's meals",mealsD:"That day's meals",none:'No meals logged today. Put your plate on the scale, zero it, then tap Add meal.',
   macs:(p,f,c)=>`Protein ${p} g, fat ${f} g, carbs ${c} g.`,range:(a,b)=>`Because of the oil, between ${a} and ${b} kcal.`,edit:'Edit',again:'Repeat',del:'Delete',deld:'Meal deleted',
   types:{b:'Breakfast',l:'Lunch',d:'Dinner',s:'Snack'},st:{c:'Cooked',r:'Raw',n:'Ready',m:'My recipe'},est:'Estimate',oils:{n:'No oil',s:'Fried in oil',u:'Not sure'},oilQ:'Possible oil',oilS:'Cooking oil',
   newRec:'New recipe',scan:'Product by barcode',scCam:'Camera view',scAim:'Hold the barcode inside the frame. It reads by itself.',scOn:'Turn on the camera',scDeny:'The camera is not allowed. Type the number under the barcode.',scNo:'Camera reading is not available here. Type the number under the barcode.',scCode:'Barcode number',scH:'Needs internet the first time only. Once saved, the app knows the product by itself.',scGo:'Find product',scBusy:'Searching…',scBad:'That number is not right. Check it on the pack.',scErr:'Could not reach the product database. Check your internet, then try again.',
-  scN:{off:'Product found. Volunteers typed these numbers, so compare them with the label before you save.',part:'Product found, but its calories are missing. Fill them in from the label.',none:'This product is not in the database. Enter the label numbers once and the app will know it next time.'},newFood:'New food from a label',newFoodS:'Enter the pack numbers once',editX:n=>`Edit ${n}`,
+  scN:{off:'Product found. Volunteers typed these numbers, so compare them with the label before you save.',part:'Product found, but its calories are missing. Fill them in from the label.',none:'This product is not in the database. Fill it in once here and the app will know it next time.'},newFood:'New food from a label',newFoodS:'Enter the pack numbers once',editX:n=>`Edit ${n}`,
   add:'Add meal',resume:'Finish meal',resumeR:'Finish recipe',mNew:'New meal',mEdit:'Edit meal',rNew:'New recipe',rEdit:'Edit recipe',
   scale:'Scale',zero:'I zero it each time',sum:'I let it add up',zeroS:'Zero the scale before each ingredient, then enter its weight as you will eat it.',sumS:'Add each ingredient on top of the last and enter the number shown. The app subtracts for you.',
   rName:'Recipe name',rPh:'For example: home kabsa',rHint:"Weigh every ingredient before cooking, and don't forget the oil.",wt:'Weight (g)',read:'Scale reads (g)',less:n=>`Down ${n}`,more:n=>`Up ${n}`,rm:n=>`Remove ${n}`,
@@ -693,11 +702,12 @@ TX.en.ml={title:'Meals',left:'kcal left today',over:"kcal over today's goal",lef
   proG:v=>`Protein ${v} g`,btw:(a,b)=>`${a} to ${b}`,per:'kcal per 100 g',whole:'Whole recipe',save:'Log meal',saveE:'Save changes',saveR:'Save recipe',saved:'Meal logged',savedE:'Changes saved',savedR:'Recipe saved. Now weigh your portion',
   recN:n=>`Recipe ${n}`,delR:'Delete recipe',deldR:'Recipe deleted',delF:'Delete food',deldF:'Food deleted',keepS:'Your past meals do not change.',closed:'Closed without saving',reopen:'Go back',
   ffNew:'New food',ffEdit:'Edit food',ffN:'Food name',ffPh:'For example: low-fat laban',ffPer:'The label numbers are',ffP:{100:'Per 100 g or ml',sv:'Per serving'},ffSv:'Serving size (g or ml)',ffK:'Calories (kcal)',ffSt:'How will you weigh it?',ffStV:{n:'As eaten',r:'Raw or dry'},
-  ffStS:{n:'Like laban, bread or cheese. Shows up when you log a meal.',r:'Like dry pasta or raw meat. Shows up when you work out a whole recipe.'},ffBlank:'Anything you leave empty counts as zero.',ffSave:'Save food',ffSaved:'Food saved',
+  ffStS:{n:'Like laban, bread or cheese. Shows up when you log a meal.',r:'Like dry pasta or raw meat. Shows up when you work out a whole recipe.'},tbT:'Is there a nutrition table on the pack?',tbV:['Has a table','No table'],pkT:'What kind of product is it?',pkS:'Pick the closest one and its numbers come from the app\'s food list. They are official but general, not from this brand.',pkL:'Pick from the list',pkPh:'For example: Entaj chicken breast',pkNo:'Pick the kind of product from the list',pkR:'Weigh it raw, without the bone. If you cook it in oil, add the oil from the list.',pkC:'Weigh it after cooking, without the bone. If you cook it in oil, add the oil from the list.',pkA:'Weigh it as you eat it.',wtR:'Weight before cooking (g)',ffBlank:'Anything you leave empty counts as zero.',ffSave:'Save food',ffSaved:'Food saved',
   ffNoN:'Enter the food name',ffNoK:'Enter the calories from the label',ffNoS:'Enter the serving size',ffMax:'That is more calories than any food has. The most possible is 900 per 100 g.',ffMac:'Protein, fat and carbs add up to more than the food weighs. Check the numbers.',
   ffKj:v=>`That number looks like kilojoules. We would expect about ${v} kcal.`,ffOff:v=>`From the protein, fat and carbs we would expect about ${v} kcal. Check the numbers, then save if they match the label.`,
   src:'Food values: <a href="https://fdc.nal.usda.gov/">USDA FoodData Central</a>; <a href="https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid">UK CoFID</a> for basmati rice, which contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>; <a href="https://www.frontiersin.org/articles/10.3389/fnut.2025.1658078/full">a 2025 study</a> for Saudi dishes, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Barcode numbers come from <a href="https://world.openfoodfacts.org">Open Food Facts</a>, under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>. Values are rounded.',
-  xMeals:'Meals',xFoods:'My recipes and foods',xMeal:'Meal',xFood:'Food',xSt:'State',xG:'Weight (g)',xK:'kcal',xP:'Protein (g)',xF:'Fat (g)',xC:'Carbs (g)',xKind:'Type',xName:'Name',xCw:'Cooked weight (g)',xRec:'Recipe',xUsr:'Food',x100:s=>`${s} per 100 g`,
+  xMeals:'Meals',xFoods:'My recipes and foods',xMeal:'Meal',xFood:'Food',xSt:'State',xG:'Weight (g)',xK:'kcal',xP:'Protein (g)',xF:'Fat (g)',xC:'Carbs (g)',xFi:'Fibre (g)',xSa:'Saturated fat (g)',xSu:'Sugars (g)',xNa:'Sodium (mg)',more1:'More details',moreS:'Kept with the product only. They do not count in your day.',ffSat:'Saturated fat is higher than total fat. Check both; if the pack really says so, the mistake is on the label.',ffSug:'Sugars are higher than carbs. Check both numbers.',
+  phT:'Scan table',phPick:'From photos',phAgain:'Retake',phS:'Move in until the table fills the photo, and hold still. The photo is read on your phone and is not saved. The first time, the reader downloads (7 MB).',phImg:'Photo of the table',phB:{get:'Getting the reader ready…',find:'Looking for the table…',read:'Reading the numbers several times…'},phB1:'This can take half a minute on a phone.',phAll:'Table read. Compare the numbers with the photo, then save.',phSome:n=>`Table read, but we are not sure of ${n} ${n===1?'value':'values'}. Check the marked ones against the photo.`,phBad:'The table is cut off or unclear in this photo. Retake it, or fill in the marked values yourself.',phChk:'Check',phAsk:()=>'Check the marked values against the photo first',phWait:'Wait for the reading to finish',phF:{none:'We could not read the table. Move closer, make sure the whole table shows without glare, then retake it. You can also type the numbers.',net:'We could not download the reader. It needs internet the first time only.',pic:'We could not open that photo. Try another one.'},xKind:'Type',xName:'Name',xCw:'Cooked weight (g)',xRec:'Recipe',xUsr:'Food',x100:s=>`${s} per 100 g`,
   rDays:'Days logged',rCount:'Meals',rAvgK:'Average calories',rAvgP:'Average protein',rGoal:v=>`Goal ${v}`,rDay:'Calories each day, last 30 days',rNote:'Averages cover logged days only, without today because it is not finished. Every meal is in the Excel file.'};
 let LANG='ar',THEME='auto',SND=true;try{SND=localStorage.getItem('wt-snd')!=='off'}catch(e){}
 try{LANG=localStorage.getItem('wt-lang')==='en'?'en':'ar';THEME=localStorage.getItem('wt-theme')||'auto'}catch(e){}
@@ -730,7 +740,7 @@ const IC={
  auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',
  check:'<path d="M5 12l5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',
  swap:'<path d="M7 7h11l-3-3M17 17H6l3 3"/>',skip:'<path d="M6 5l9 7-9 7z"/><path d="M18 5v14"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
- meals:'<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M9 7.5c0-1.6 1.2-1.6 1.2-3.2M14 7.5c0-1.6 1.2-1.6 1.2-3.2"/>',plus:'<path d="M12 5v14M5 12h14"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',pen:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>',bar:'<path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3M8 9v6M11 9v6M13.5 9v6M16 9v6"/>',
+ cam:'<path d="M4 8h3l1.600-2.500h6.800L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.500"/>',meals:'<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M9 7.5c0-1.6 1.2-1.6 1.2-3.2M14 7.5c0-1.6 1.2-1.6 1.2-3.2"/>',plus:'<path d="M12 5v14M5 12h14"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',pen:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>',bar:'<path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3M8 9v6M11 9v6M13.5 9v6M16 9v6"/>',
  chev:'<path d="M6 9l6 6 6-6"/>',alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17h.01"/>',pause:'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',play:'<path d="M7 5l12 7-12 7z"/>'
 };
 const I=(k,c)=>`<svg class="i${c?' '+c:''}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
@@ -1423,15 +1433,15 @@ window.addEventListener('hashchange',()=>{const o=VIEWS.indexOf(wasView),n=VIEWS
 /* ---------- meals ----------
    Kept apart from the workout data: its own phone key (wt-meals) and its own database lists (meals, recipes, foods), so the shape of days/weights/choice is untouched.
    M.days[date]={goal:{k,p,f,c},m:[{id,t,oil,sum,k,p,f,c,lo,hi,ok,it:[{f,g,k,r?,s?}],at}]}   s = a copy of my own food or recipe as it was that day, so later edits never change old meals
-   M.rec[id]={n,k,p,f,c,w,src:{it},at}   M.foods[id]={n,st,k,p,f,c,per,sv,at}   all values are per 100 g
+   M.rec[id]={n,k,p,f,c,w,src:{it},at}   M.foods[id]={n,st,k,p,f,c,per,sv,at,fi?,sa?,su?,na?}   all values are per 100 g (fi fibre, sa saturated fat, su sugars in g; na sodium in mg)
    Built-in values per 100 g: kcal, protein, fat, carbs. st: c = cooked, r = raw, n = ready to eat. meat = may carry pan oil. est = values differ a lot between sources
    Sources: USDA FoodData Central (an id such as u171688 is its FDC number), UK CoFID (basmati), Frontiers in Nutrition 2025 (ids sa-..., and mandi)
    FX rows: id, Arabic, English, st, kcal, protein, fat, carbs, flags, other names. Flags: b = also offered for a whole recipe, m = may carry pan oil, e = est */
 const FX={
  m:[['u171075','صدر دجاج بالجلد','Chicken breast with skin','c',197,29.8,7.8,0,'m','فراخ'],['u172376','ساق دجاج بدون جلد','Chicken drumstick, no skin','c',155,24.2,5.7,0,'m','دبوس فراخ'],['u173625','فخذ دجاج بالجلد','Chicken thigh with skin','c',232,23.3,14.7,0,'m','فراخ'],['u173630','أجنحة دجاج بالجلد','Chicken wings with skin','c',254,23.8,16.9,0,'m','جوانح فراخ'],
-  ['u171054','دجاج مشكّل بدون جلد','Chicken, mixed pieces, no skin','c',190,28.9,7.4,0,'m','فراخ'],['u171125','دجاج شواية، صدر بالجلد','Rotisserie chicken breast with skin','c',175,26.4,7.7,.1,'','فحم مشوي'],['u171445','دجاج شواية، صدر بدون جلد','Rotisserie chicken breast, no skin','c',144,28,3.6,0,'','فحم مشوي'],['u171127','دجاج شواية، فخذ بالجلد','Rotisserie chicken thigh with skin','c',226,22.5,15.1,.1,'','فحم مشوي'],
+  ['u171054','دجاج مشكّل بدون جلد','Chicken, mixed pieces, no skin','c',190,28.9,7.4,0,'m','فراخ'],['u171450','دجاج مشكّل بالجلد','Chicken, mixed pieces with skin','c',239,27.3,13.6,0,'m','فراخ قطع كامل'],['u171125','دجاج شواية، صدر بالجلد','Rotisserie chicken breast with skin','c',175,26.4,7.7,.1,'','فحم مشوي'],['u171445','دجاج شواية، صدر بدون جلد','Rotisserie chicken breast, no skin','c',144,28,3.6,0,'','فحم مشوي'],['u171127','دجاج شواية، فخذ بالجلد','Rotisserie chicken thigh with skin','c',226,22.5,15.1,.1,'','فحم مشوي'],
   ['u171118','دجاج شواية، فخذ بدون جلد','Rotisserie chicken thigh, no skin','c',193,24.1,10.7,0,'','فحم مشوي'],['u171117','دجاج مفروم','Ground chicken','c',189,23.3,10.9,0,'',''],['u171116','دجاج مفروم','Ground chicken','r',143,17.4,8.1,0,'',''],['u2646171','فخذ دجاج بدون جلد','Chicken thigh, no skin','r',144,18.6,7.9,0,'',''],
-  ['u171474','صدر دجاج بالجلد','Chicken breast with skin','r',172,20.8,9.2,0,'',''],['u172373','ساق دجاج بالجلد','Chicken drumstick with skin','r',161,18.1,9.2,.1,'','دبوس'],['u172390','أجنحة دجاج بالجلد','Chicken wings with skin','r',191,17.5,12.8,0,'','جوانح'],['u171447','دجاج كامل بالجلد','Whole chicken with skin','r',215,18.6,15.1,0,'',''],
+  ['u171474','صدر دجاج بالجلد','Chicken breast with skin','r',172,20.8,9.2,0,'',''],['u172373','ساق دجاج بالجلد','Chicken drumstick with skin','r',161,18.1,9.2,.1,'','دبوس'],['u172390','أجنحة دجاج بالجلد','Chicken wings with skin','r',191,17.5,12.8,0,'','جوانح'],['u171447','دجاج كامل أو قطع بالجلد','Chicken with skin, whole or pieces','r',215,18.6,15.1,0,'','فراخ مشكل'],
   ['u171061','كبدة دجاج','Chicken liver','c',167,24.5,6.5,.9,'','كبده'],['u171060','كبدة دجاج','Chicken liver','r',119,16.9,4.8,.7,'','كبده'],['u171496','صدر ديك رومي','Turkey breast','c',147,30.1,2.1,0,'','تركي حبش'],['u171506','ديك رومي مفروم','Ground turkey','c',203,27.4,10.4,0,'','تركي'],
   ['u171505','ديك رومي مفروم','Ground turkey','r',148,19.7,7.7,0,'','تركي'],['u172941','شرائح ديك رومي','Sliced turkey breast','n',106,14.8,3.8,2.2,'','تركي مدخن'],['u2706135','بيكون ديك رومي','Turkey bacon','c',368,29.5,25.9,4.2,'','تركي'],['u173857','مرتديلا ديك رومي','Turkey bologna','n',209,11.4,16,4.7,'','تركي'],
   ['u172927','بسطرمة ديك رومي','Turkey pastrami','n',139,16.3,6.2,3.3,'','تركي بسترمي'],['u171625','نقانق ديك رومي','Turkey frankfurter','n',223,12.2,17.3,3.8,'','هوت دوق سجق تركي'],['u172411','بط بدون جلد','Duck, no skin','c',201,23.5,11.2,0,'',''],['u172418','سمّان بالجلد','Quail with skin','r',192,19.6,12,0,'',''],
@@ -1548,6 +1558,8 @@ const FD=[
  ['breastr','صدر دجاج','Chicken breast','r',120,22.5,2.6,0],['ricer','أرز أبيض جاف','Dry white rice','r',365,7.1,.7,80],['basmr','أرز بسمتي جاف','Dry basmati rice','r',351,8.1,.5,83.7],['eggr','بيض نيء','Raw egg','r',143,12.6,9.5,.7],['oil','زيت','Oil','n',884,0,100,0],['ghee','سمن','Ghee','n',900,0,100,0]
 ].map(([id,n,en,st,k,p,f,c,x])=>({id,n,en,st,k,p,f,c,meat:x==='meat',est:x==='est',...FD0[id]}));
 Object.entries(FX).forEach(([cat,l])=>l.forEach(([id,n,en,st,k,p,f,c,x,s])=>FD.push({id,n,en,st,k,p,f,c,meat:x.includes('m'),est:x.includes('e'),both:x.includes('b'),cat,s})));
+/* fibre per 100 g: value, then the foods that have it. A food that is not here has no known value, and the day says so */
+Object.entries({'0':'breast thigh egg yog yogl breastr eggr oil ghee u171075 u172376 u173625 u173630 u171054 u171450 u171125 u171445 u171127 u171118 u171117 u171116 u2646171 u171474 u172373 u172390 u171447 u171061 u171060 u171496 u171506 u171505 u172941 u2706135 u171625 u172411 u172418 u171797 u174032 u174031 u171791 u174036 u171796 u174030 u171790 u168634 u172164 u169543 u168733 u170611 u168615 u174763 u168626 u169451 u170200 u174618 u172544 u174370 u174373 u174458 u175259 u173811 u172515 u175262 u172532 u172528 u175291 u175290 u172569 u175269 u175168 u175167 u173687 u173709 u173708 u172006 u171963 u171962 u174236 u175122 u175120 u173694 u175142 u173699 u175177 u175176 u175124 u175123 u171956 u171955 u173718 u175139 u174183 u171971 u175179 u171982 u174205 u174209 u174217 u172187 u173423 u172185 u172183 u172184 u172191 u171265 u171267 u171269 u172225 u170874 u171276 u171275 u170876 u171278 u171304 u170903 u170894 u170888 u2705394 u170859 u171257 u173418 u173420 u170845 u173414 u171290 u171241 u173419 u171251 u170848 u170851 u172182 u173435 u171413 u173410 u171436 u171412 u171016 u171009 u171019 u169655 u168833 u169661 u168815 u169596 u171890 u171891 u171917 u171903 u173217','0.1':'u172927 u171167','0.2':'u169640 u167571 u169098 u173041 u169947','0.3':'u168556','0.4':'u171970 u167765 u172711 u170545','0.5':'u173857 u174203 u168409 u168448 u169055 u171826 u171176','0.6':'u172446 u172704','0.7':'u170880 u167575','0.8':'u169911 u167949','0.9':'u169698 u169092','1':'u168914 u169291 u169251 u168558','1.1':'u173033 u169641 u172765 u170174','1.2':'u169732 u170457 u169248 u167940','1.3':'u169249 u169086 u169269','1.4':'u169700 u169124 u169949','1.5':'u174195 u168555 u170054 u169928','1.6':'u169387 u169276 u169988 u172232 u169094 u169910 u172697','1.7':'u170000 u169926 u169914 u169130','1.8':'u167536 u168875 u168897 u172796 u170465 u169246 u169105 u171192 u171579','1.9':'u170051','2':'u172793 u169986 u168390 u169998 u169214 u169231 u167762 u171697 u172716','2.1':'u169247 u169230 u170108 u169977 u168389 u170026 u171719 u172758 u172713','2.2':'u172675 u171845 u168462 u169252 u170093 u171186','2.3':'u172475 u170397','2.4':'u168463 u169999 u171688 u169097 u171711 u169091','2.5':'u169975','2.6':'u170005 u170379','2.7':'u170686 u168894 u169961 u170697','2.8':'u168917 u170393 u168576 u169145 u169997 u167746 u168155 u172725 u172746','2.9':'u173021','3':'u170394 u169228 u168482 u168153','3.1':'u169118','3.2':'u169736 u169260 u169296 u169141','3.3':'u169967 u170416 u168483 u170162','3.4':'u169706 u167587 u167555','3.7':'u170591','3.8':'u170285 u170698','3.9':'u168910','4':'u169134 u172234','4.1':'u168421 u170459','4.5':'u170287 u170016 u168165','5.2':'u168411','5.3':'u171723 u167542','5.4':'u173044','5.5':'u170420','5.7':'u168386','5.8':'u172684','6':'u172688 u170556','6.4':'u170585','6.5':'u167755','6.7':'u171705 u170187','7':'u168874','7.1':'u168162','7.3':'u169697','7.5':'u170569','7.9':'u172421','8':'u171726 u170272','8.3':'u172429','8.6':'u170178 u170562','8.9':'u171646','9':'u170169','9.2':'u169738','9.3':'u170189','9.6':'u170182','9.7':'u170581','10.3':'u168588','10.6':'u169705 u170184','10.7':'u168893 u172420','11.8':'u170150','12.3':'u168567','12.5':'u170567','14.5':'u167959','27.3':'u169414','34.4':'u170554'}).forEach(([v,l])=>l.split(' ').forEach(id=>{const x=FD.find(q=>q.id===id);if(x)x.fi=+v}));
 const FM=new Map(FD.map(x=>[x.id,x])),CATS=['m','g','q','e','v','f','s','l','t','o','w','d'];
 Object.assign(IC,{c_m:'<path d="M12.5 4.8c3.600-1.700 7.300.4 7.300 4.200 0 4.600-4.800 7-9.600 6.300L8.300 13.400C7.600 9.800 9.300 6.300 12.500 4.800z"/><path d="M9 14.600l-3 3a1.700 1.700 0 1 0-2 2.100 1.700 1.700 0 1 0 2.900.3l2.900-3.500"/>',
  c_g:'<path d="M5.500 11A3.300 3.300 0 0 1 7 5h10a3.300 3.300 0 0 1 1.500 6v8h-13z"/><path d="M10 9.500v5M14 9.500v5"/>',c_q:'<path d="M4 16a8 8 0 0 1 16 0zM2.500 19.500h19M12 8V5.500"/>',c_e:'<path d="M12 3.500c3.500 0 6.300 5 6.300 9.500a6.300 6.300 0 0 1-12.600 0c0-4.500 2.800-9.500 6.300-9.500z"/><path d="M9 13.500a3 3 0 0 0 2.500 3"/>',
@@ -1572,7 +1584,10 @@ const food=id=>FM.get(id)||(M.rec[id]?{...M.rec[id],id,st:'m'}:M.foods[id]?{...M
 const fn=F=>LANG==='en'&&F.en?F.en:F.n;
 const iF=x=>x.s?{...x.s,id:x.f}:food(x.f);
 const mine=id=>!FM.has(id);
-function newIt(id){const x={f:id,g:null,r:null};if(mine(id)){const {n,st,k,p,f,c}=food(id);x.s={n,st,k,p,f,c}}return x}
+function newIt(id){const x={f:id,g:null,r:null};if(mine(id)){const {n,st,k,p,f,c,fi}=food(id);x.s={n,st,k,p,f,c,...(fi!=null?{fi}:{})}}return x}
+/* fibre is worked out from the foods of a meal, so old meals have it too. null = at least one food has no known value */
+function fiOf(x,deep=0){const v=x.s?.fi??FM.get(x.f)?.fi??M.foods[x.f]?.fi;if(v!=null)return v;const r=M.rec[x.f];if(!r||!(r.w>0)||deep>2)return null;let s=0;for(const y of r.src?.it||[]){const q=fiOf(y,deep+1);if(q==null)return null;s+=q*y.g/100}return s*100/r.w}
+function fibOf(d){let v=0,miss=0;mealsOf(d).forEach(m=>m.it.forEach(x=>{const q=fiOf(x);if(q==null)miss++;else v+=q*x.g/100}));return {v,miss}}
 const pn=s=>{const v=parseFloat(String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٫]/g,'.'));return isNaN(v)?null:Math.max(0,num(v))};
 const mType=()=>{if(mDate()!==today())return 'l';const h=new Date().getHours();return h<11?'b':h<17?'l':h<23?'d':'s'};
 const newMD=()=>({kind:'plate',d:mDate(),sum:false,oil:'u',t:mType(),it:[],rn:'',cw:null});
@@ -1595,7 +1610,7 @@ function dayName(d){const t=today(),w=W();return d===t?w.today:d===addD(t,-1)?w.
 const DN=52,DA=204,dialAt=p=>-DA/2+DA*Math.min(1,p),dialOn=p=>Math.min(DN+1,p>0?Math.max(1,R(p*DN)+(p>=1?1:0)):0);
 const dialH=p=>`<svg class="dial${p>1?' over':''}" viewBox="0 0 320 194" aria-hidden="true">${Array.from({length:DN+1},(_,i)=>`<path d="M160 ${i%13?10:4}V26"${i<dialOn(p)?' class="on"':''} transform="rotate(${(-DA/2+DA*i/DN).toFixed(2)} 160 158)"/>`).join('')}<g class="ptr" style="transform:rotate(${dialAt(p).toFixed(2)}deg)"><path d="M160 3V34"/></g></svg>`;
 function renderMeals(){
-  const w=W(),d=mDate(),t=today(),now=d===t,ms=mealsOf(d),s=sumOf(d),G=goalOf(d),left=G.k-s.k,over=left<0,open=[...document.querySelectorAll('#v-meals details[open]')].map(x=>x.id);
+  const w=W(),d=mDate(),t=today(),now=d===t,ms=mealsOf(d),s=sumOf(d),G=goalOf(d),left=G.k-s.k,over=left<0,fb=fibOf(d),open=[...document.querySelectorAll('#v-meals details[open]')].map(x=>x.id);
   $('title').textContent=w.title;
   const end=addD(t,-7*Math.floor(diffD(d,t)/7)),wk=Array.from({length:7},(_,i)=>addD(end,i-6));
   let h=`<div class="mday"><div class="nav"><button class="ib pv" data-a="m-go" data-d="${addD(d,-1)}" aria-label="${esc(w.prev)}">${I('chev')}</button><b>${esc(dayName(d))}</b><button class="ib nx" data-a="m-go" data-d="${addD(d,1)}" aria-label="${esc(w.next)}"${now?' disabled':''}>${I('chev')}</button></div>
@@ -1604,14 +1619,14 @@ function renderMeals(){
   const mac=(k,v,g,i)=>`<div class="mr"><span>${esc(k)}</span><span class="mt m${i}b"><u style="width:${Math.min(100,g?v/g*100:0)}%"></u></span><span class="q"><b>${N(R(v))}</b> ${esc(w.of(g))} ${esc(w.g)}</span></div>`;
   if(now||ms.length)h+=`<div class="card dayc${over?' over':''}"><div class="dw" role="img" aria-label="${esc(w.ateL(kn(s.k),kn(G.k)))}">${dialH(s.k/G.k)}<div class="dn${Math.abs(left)>=999.5?' long':''}"><b>${N(kn(Math.abs(left)))}</b><span>${esc(now?(over?w.over:w.left):(over?w.overP:w.leftP))}</span></div></div>
    <div class="de"><span>${esc(w.ateS)}<b>${N(kn(s.k))}</b></span><span>${esc(w.goalS)}<b>${N(kn(G.k))}</b></span></div>
-   ${mac(w.pro,s.p,G.p,0)}${mac(w.fat,s.f,G.f,1)}${mac(w.carb,s.c,G.c,2)}</div>`;
+   ${mac(w.pro,s.p,G.p,0)}${mac(w.fat,s.f,G.f,1)}${mac(w.carb,s.c,G.c,2)}${mac(w.fib,fb.v,needs().fl,3)}${fb.miss?`<p class="fbn">${esc(w.fibX(fb.miss))}</p>`:''}</div>`;
   const cm=LANG==='ar'?'، ':', ',meal=m=>`<details class="pe" id="m-${esc(m.id)}"><summary><span class="pl"></span><span class="t"><b>${esc(w.types[m.t]||w.types.s)}</b><span>${esc(m.it.map(itName).join(cm))}</span></span><span class="val">${N(kn(m.k))}</span>${I('chev','chev')}</summary>
     <div class="body"><ul class="list">${m.it.map(x=>`<li><span>${esc(itName(x))} <span style="color:var(--mute)">${N(fmtN(x.g))} ${esc(w.g)}</span></span><span class="n">${N(kn(x.k))}</span></li>`).join('')}${m.ok?`<li><span>${esc(m.oil==='u'?w.oilQ:w.oilS)}</span><span class="n">${N(kn(m.ok))}</span></li>`:''}</ul>
     <p class="nb">${w.macs(N(R(m.p)),N(R(m.f)),N(R(m.c)))}${m.hi-m.lo>10?' '+w.range(N(kn(m.lo)),N(kn(m.hi))):''}</p>
     <div class="acts"><button class="ghost" data-a="m-edit" data-m="${esc(m.id)}">${esc(w.edit)}</button><button class="ghost" data-a="m-again" data-m="${esc(m.id)}">${esc(w.again)}</button><button class="ghost" data-a="m-del" data-m="${esc(m.id)}">${esc(w.del)}</button></div></div></details>`;
   /* one place for each meal of the day: what was eaten, or a way to add it */
   h+=`<h2>${esc(now?w.mealsT:w.mealsD)}</h2><div class="grp ml">${MTYPES.map(k=>{const l=ms.filter(m=>(MTYPES.includes(m.t)?m.t:'s')===k);return l.length?l.map(meal).join(''):`<button class="rc slt" data-a="m-new" data-v="${k}" aria-label="${esc(w.addT(w.types[k]))}"><span class="pl"></span><span class="t">${esc(w.types[k])}</span><span class="ad">${I('plus')}</span></button>`}).join('')}</div>${ms.length||!now?'':`<p class="nb">${esc(w.none)}</p>`}`;
-  const row=(id,x,rec)=>`<div class="rcw"><button class="rc" data-a="${x.st==='r'?'m-fedit':'m-use'}" data-m="${esc(id)}"><span class="t">${esc(x.n)}<small>${esc(rec?w.xRec:x.st==='r'?w.xUsr+cm+w.st.r:w.xUsr)}</small></span><b>${N(kn(x.k))}</b>${x.st==='r'?'':`<span class="ad">${I('plus')}</span>`}</button><button class="ib" data-a="${rec?'m-redit':'m-fedit'}" data-m="${esc(id)}" aria-label="${esc(w.editX(x.n))}">${I('pen')}</button></div>`;
+  const row=(id,x,rec)=>`<div class="rcw"><button class="rc" data-a="${onPl(x)?'m-use':'m-fedit'}" data-m="${esc(id)}"><span class="t">${esc(x.n)}<small>${esc(rec?w.xRec:x.st==='r'?w.xUsr+cm+w.st.r:w.xUsr)}</small></span><b>${N(kn(x.k))}</b>${onPl(x)?`<span class="ad">${I('plus')}</span>`:''}</button><button class="ib" data-a="${rec?'m-redit':'m-fedit'}" data-m="${esc(id)}" aria-label="${esc(w.editX(x.n))}">${I('pen')}</button></div>`;
   const own=[...Object.entries(M.rec).map(([id,r])=>row(id,r,1)),...Object.entries(M.foods).map(([id,r])=>row(id,r))],tile=(a,ic,n)=>`<button data-a="${a}">${I(ic)}<span>${esc(n)}</span></button>`;
   h+=`<h2>${esc(w.xFoods)}${own.length?`<small>${esc(w.per)}</small>`:''}</h2>${own.length?`<div class="grp">${own.join('')}</div>`:''}<div class="tl3">${tile('m-scan','bar',w.bcS)}${tile('m-newfood','tag',w.labS)}${tile('m-newrec','pan',w.newRec)}</div>
    <details class="msrc"><summary>${esc(w.srcT)}${I('chev','chev')}</summary><p>${w.src}</p></details>`;
@@ -1623,7 +1638,7 @@ function renderMeals(){
 const segH=(a,cur,o,l)=>`<div class="seg" role="group"${l?` aria-label="${esc(l)}"`:''}>${o.map(([v,n])=>`<button data-a="${a}" data-v="${v}" aria-pressed="${v===cur}">${esc(n)}</button>`).join('')}</div>`;
 function ingH(x,i){const F=iF(x),w=W();if(!F)return '';const sum=isSum(MD),v=sum?x.r:x.g,cm=LANG==='ar'?'، ':', ';
   return `<div class="ing"><div class="top"><b>${esc(fn(F))}<small>${esc(w.st[F.st]||w.st.n)}${cm}${w.kPer(N(kn(F.k)))}${F.est?cm+esc(w.est):''}</small></b><button data-a="m-rm" data-i="${i}" aria-label="${esc(w.rm(fn(F)))}">${I('x')}</button></div>
-   <div class="bot"><div class="stp"><button data-a="m-st" data-i="${i}" data-s="-5" aria-label="${esc(w.less(5))}">−</button><div><label for="mg-${i}" dir="auto">${esc(sum?w.read:w.wt)}</label><input id="mg-${i}" data-mg="${i}" inputmode="decimal" autocomplete="off" placeholder="0" value="${v==null?'':esc(fmtN(v))}"></div><button data-a="m-st" data-i="${i}" data-s="5" aria-label="${esc(w.more(5))}">+</button></div>
+   <div class="bot"><div class="stp"><button data-a="m-st" data-i="${i}" data-s="-5" aria-label="${esc(w.less(5))}">−</button><div><label for="mg-${i}" dir="auto">${esc(sum?w.read:F.st==='r'&&MD.kind==='plate'?w.wtR:w.wt)}</label><input id="mg-${i}" data-mg="${i}" inputmode="decimal" autocomplete="off" placeholder="0" value="${v==null?'':esc(fmtN(v))}"></div><button data-a="m-st" data-i="${i}" data-s="5" aria-label="${esc(w.more(5))}">+</button></div>
    <div class="out" id="mo-${i}"></div></div><p class="why" id="me-${i}"></p></div>`}
 const outH=i=>{const x=MD.it[i],F=iF(x);return F?`<b>${N(kn(F.k*mg(MD,i)/100))}</b><span>${esc(W().kc)}</span>`:''};
 function whyH(i){const x=MD.it[i],w=W();if(!isSum(MD)||x.r==null)return '';return x.r<prevR(MD,i)?`<span class="er">${w.low(N(fmtN(prevR(MD,i))))}</span>`:w.isG(N(fmtN(mg(MD,i))))}
@@ -1634,10 +1649,11 @@ const fkey=x=>{const n=norm(LANG==='en'&&x.en?x.en:x.n);return {n,a:norm(`${x.n}
 function rank(x,ws){const k=fkey(x);if(!ws.every(w=>k.a.includes(w)))return -1;const w=ws[0],N=k.n+' ';return N.startsWith(ws.join(' ')+' ')?0:N.startsWith(w+' ')?1:N.startsWith(w)?2:(' '+N).includes(' '+w)?3:4}
 const search=(L,q)=>{const ws=words(q);return L.map((x,i)=>[rank(x,ws),i,x]).filter(r=>r[0]>=0).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(r=>r[2])};
 const fits=(x,pl)=>pl?x.st!=='r':x.st==='r'||!!x.both;
-const ownFoods=pl=>[...(pl?Object.keys(M.rec):[]),...Object.keys(M.foods)].map(food).filter(x=>!pl||x.st!=='r');
+const onPl=x=>x.st!=='r'||!!x.bc;
+const ownFoods=pl=>[...(pl?Object.keys(M.rec):[]),...Object.keys(M.foods)].map(food).filter(x=>!pl||onPl(x));
 function often(){const c={};Object.keys(M.days).sort().slice(-60).forEach(d=>mealsOf(d).forEach(m=>m.it.forEach(x=>{c[x.f]=(c[x.f]||0)+1})));return c}
 /* what can go on the plate: the search, what I usually eat, then every category at once */
-const frow=x=>{const w=W(),cm=LANG==='ar'?'، ':', ';return `<button class="fr" data-a="m-add" data-f="${esc(x.id)}"><span class="t">${esc(fn(x))}<small>${mine(x.id)?esc(M.rec[x.id]?w.xRec:w.xUsr)+cm:''}${w.proG(N(R(x.p)))}${x.est?cm+esc(w.est):''}</small></span><b>${N(kn(x.k))}</b><span class="ad">${I('plus')}</span></button>`};
+const frow=x=>{const w=W(),cm=LANG==='ar'?'، ':', ';return `<button class="fr" data-a="m-add" data-f="${esc(x.id)}"><span class="t">${esc(fn(x))}<small>${mine(x.id)?esc(M.rec[x.id]?w.xRec:w.xUsr)+cm+(x.st==='r'&&MD.kind==='plate'?esc(w.st.r)+cm:''):''}${w.proG(N(R(x.p)))}${x.est?cm+esc(w.est):''}</small></span><b>${N(kn(x.k))}</b><span class="ad">${I('plus')}</span></button>`};
 const frows=l=>l.length?`<div class="frs">${l.map(frow).join('')}</div>`:'';
 function foodsH(){const w=W(),pl=MD.kind==='plate',q=mq.trim(),own=ownFoods(pl),all=FD.filter(x=>fits(x,pl)),head=(n,s)=>`<div class="sec"><h4>${esc(n)}</h4>${s?`<span>${esc(w.per)}</span>`:''}</div>`,hint=s=>`<p class="hint" role="status">${esc(s)}</p>`;let h;
   if(q){const L=search([...own,...all],q);h=L.length?head(w.resT(L.length),1)+frows(L.slice(0,40))+hint(L.length>40?w.many(L.length-40):w.chipS):hint(search(FD.filter(x=>!fits(x,pl)),q).length?(pl?w.inRaw:w.inPl):w.noF)}
@@ -1669,29 +1685,157 @@ function renderSheet(keep=true,dirty=false){const w=W(),b=$('msb'),old=b.querySe
   ${MD.rid?`<button class="ghost del" data-a="m-rdel">${esc(w.delR)}</button><p class="hint">${esc(w.keepS)}</p>`:''}
   </div><div class="mf" id="mfoot"></div>`;
   b.querySelector('.mb').scrollTop=y;upd(dirty)}
+/* no table on the pack: fresh meat, chicken, fish, fruit. The numbers come from the food list above */
+const FQ=['breastr','breast','u171447','u171450','u2646171','thigh'];
+const stL=x=>W().st[x.st]||W().st.n;
+function pkH(){const w=W(),q=FF.pq.trim(),L=q?search(FD.filter(x=>x.cat!=='q'),q).slice(0,20):FQ.map(id=>FM.get(id)),cm=LANG==='ar'?'، ':', ';
+  return L.length?`<div class="frs">${L.map(x=>`<button class="fr" data-a="m-fpick" data-f="${esc(x.id)}"><span class="t">${esc(fn(x))}<small><em class="${x.st==='r'?'raw':''}">${esc(stL(x))}</em>${cm}${w.proG(N(R(x.p)))}</small></span><b>${N(kn(x.k))}</b></button>`).join('')}</div>`:`<p class="hint" role="status">${esc(w.noF)}</p>`}
+function ntH(){const w=W(),x=FF.ref&&FM.get(FF.ref);
+  return x?`<div class="frf"><div class="top"><b>${esc(fn(x))}<small>${esc(stL(x))}</small></b><button data-a="m-fpk">${esc(w.chg)}</button></div><p>${w.macs(N(fmtN(x.p)),N(fmtN(x.f)),N(fmtN(x.c)))}</p></div><p class="hint">${esc(x.st==='r'&&!x.both?(FF.bc?w.pkR:w.ffStS.r):x.st==='c'?w.pkC:w.pkA)}</p>`
+   :`<p class="lab">${esc(w.pkT)}</p><p class="hint" style="margin:0 4px 10px">${esc(w.pkS)}</p><div class="srch">${I('search')}<input class="txt" id="ff-q" type="search" autocomplete="off" placeholder="${esc(w.find)}" aria-label="${esc(w.find)}" value="${esc(FF.pq)}"></div><div class="sec"><h4>${esc(w.pkL)}</h4><span>${esc(w.per)}</span></div><div id="ff-l">${pkH()}</div>`}
+/* ----- the table on the pack, read from a photo. It is read on this phone (Tesseract, English names); the photo is never sent and never saved ----- */
+const XK=['fi','sa','su','na'],OCR={dir:'ocr/',mb:7,p:null,tm:0,all:[]};
+/* picture preparation */
+function prep(img,x,y,w,h,width,mode0){const nl=/L$/.test(mode0),mode=mode0.replace(/L$/,'');
+  const s=width/w,W=Math.round(w*s),H=Math.round(h*s),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(img,x,y,w,h,0,0,W,H);
+  if(mode==='raw')return c;
+  const d=g.getImageData(0,0,W,H),p=d.data,n=W*H,a=new Float32Array(n);for(let i=0;i<n;i++)a[i]=.3*p[4*i]+.59*p[4*i+1]+.11*p[4*i+2];
+  if(mode==='gray'){for(let i=0;i<n;i++)p[4*i]=p[4*i+1]=p[4*i+2]=a[i]}
+  else{ /* local light level: divides the shine and shadow out; 'bin' then cuts to black and white */
+    const I=new Float64Array((W+1)*(H+1)),r=Math.round(W/32);for(let j=0;j<H;j++){let q=0;for(let i=0;i<W;i++){q+=a[j*W+i];I[(j+1)*(W+1)+i+1]=I[j*(W+1)+i+1]+q}}
+    for(let j=0;j<H;j++)for(let i=0;i<W;i++){const x0=Math.max(0,i-r),x1=Math.min(W,i+r+1),y0=Math.max(0,j-r),y1=Math.min(H,j+r+1),m=(I[y1*(W+1)+x1]-I[y0*(W+1)+x1]-I[y1*(W+1)+x0]+I[y0*(W+1)+x0])/((x1-x0)*(y1-y0));
+      const q=a[j*W+i]/m,v=mode==='bin'?(q<.82?0:255):Math.max(0,Math.min(255,(q-.35)/.6*255)),k=4*(j*W+i);p[k]=p[k+1]=p[k+2]=v;a[j*W+i]=a[j*W+i];if(nl)(prep.q=prep.q&&prep.q.length===n?prep.q:new Uint8Array(n))[j*W+i]=q<.86?1:0}
+    if(nl){const B=prep.q,M=new Uint8Array(n),LH=Math.round(W/22),LV=Math.round(W/13); /* the lines of the table: dark runs longer than any letter */
+      for(let j=0;j<H;j++)for(let i=0,s=-1;i<=W;i++){const on=i<W&&B[j*W+i];if(on&&s<0)s=i;if(!on&&s>=0){if(i-s>=LH)for(let z=s;z<i;z++)M[j*W+z]=1;s=-1}}
+      for(let i=0;i<W;i++)for(let j=0,s=-1;j<=H;j++){const on=j<H&&B[j*W+i];if(on&&s<0)s=j;if(!on&&s>=0){if(j-s>=LV)for(let z=s;z<j;z++)M[z*W+i]=1;s=-1}}
+      for(let j=0;j<H;j++)for(let i=0;i<W;i++)if(M[j*W+i]||(j&&M[(j-1)*W+i])||(j<H-1&&M[(j+1)*W+i])){const k=4*(j*W+i);p[k]=p[k+1]=p[k+2]=255}}}
+  g.putImageData(d,0,0);return c}
+
+/* the rows of a nutrition table, found by name even when a letter or two is misread */
+const lev=(a,b)=>{let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[b.length]};
+const NAMES=[['sat','saturated',3],['trans','trans',1],['added','includes',2],['added','added',1],['c','carbohydrate',4],['fib','fiber',1],['fib','fibre',1],['sug','sugars',1],['p','protein',2],['na','sodium',2],['k','calories',2],['k','energy',1]];
+/* which row a line is, and where its name ends */
+function rowOf(l){const w=[...l.matchAll(/[A-Za-z][A-Za-z0-9|]*/g)].map(m=>({t:m[0].toLowerCase(),e:m.index+m[0].length}));
+  for(const [k,name,d] of NAMES){for(const x of w)if(Math.abs(x.t.length-name.length)<=d&&lev(x.t,name)<=d){let e=x.e;const nx=w.find(z=>z.e>x.e&&z.e-x.e<8&&lev(z.t,'fat')<=1);if((k==='sat'||k==='trans')&&nx)e=nx.e;return [k,e]}}
+  for(let i=1;i<w.length;i++)if(lev(w[i].t,'fat')<=1&&w[i].t.length>=2&&lev(w[i-1].t,'total')<=2)return ['f',w[i].e];
+  if(w[0]&&w[0].t==='fat')return ['f',w[0].e];
+  return null}
+const MAXV={k:900,f:100,sat:100,trans:100,c:100,fib:100,sug:100,added:100,p:100,na:9000,sv:1000};
+function value(s,key){
+  s=s.replace(/(\d)\s*[,.]\s*(\d)/g,'$1.$2').replace(/\b[OoQ](?=\s*(?:m?g|mcg|9)\b)/g,'0').replace(/\b[iIl|](?=\s*m?g\b)/g,'1').replace(/(\d)[oO](?=\D|$)/g,'$10');
+  const m=s.match(/^[^\d%]{0,8}(\d+(?:\.\d+)?)\s*(m[gq]|mcg|g|q)?(?!\s*%|\d)/i);if(!m)return null;let v=m[1],u=(m[2]||'').toLowerCase();
+  if(key==='k')return +v;
+  if(!u){if(/9$/.test(v)&&v.length>1)v=v.slice(0,-1).replace(/\.$/,'');else if(!/^\D*\d+(?:\.\d+)?\s*(?:[^\d\s%]|$)/.test(s)&&key!=='na')return +v}
+  if(key!=='na'&&u[0]==='m')return null;
+  return +v}
+function parseLabel(text){const o={};
+  for(const l0 of text.split('\n')){const l=l0.replace(/\s+/g,' ').trim();
+    const h=l.search(/per\s*[1Il][0O]{2}\s*(g|m[l1I]|9)/i),z=l.search(/serv/i);if(h>=0&&(z<0||h<z)&&o.sv==null){o.per=100;continue}
+    if(o.per==null&&o.sv==null&&/serv\w*\s*s[il1]ze|per\s*serving\s*\(/i.test(l)){const a=l.replace(/(\d)\s*[,.]\s*(\d)/g,'$1.$2'),m=a.match(/(\d+(?:\.\d+)?)\s*(g|ml)\b/i)||a.match(/\(\s*(\d+)9\s*\)/);if(m)o.sv=+m[1]}
+    const r=rowOf(l);if(!r||r[0]==='added'||r[0]==='trans')continue;
+    if(r[0]==='k'&&/kcal/i.test(l)){const m=l.match(/(\d{1,3}(?:[.,]\d)?)\s*kcal/i)||l.match(/kcal\W{0,4}(\d{1,3})\b/i);if(m&&o.k==null)o.k=Math.round(+m[1].replace(',','.'));continue}
+    if(r[0]==='k'&&/k\s*j/i.test(l))continue;
+    if(o[r[0]]==null){const v=value(l.slice(r[1]),r[0]);if(v!=null&&v<=MAXV[r[0]])o[r[0]]=v}}
+  return o}
+/* several readings of the same picture: the value most of them agree on */
+function vote(list){const o={},n={};for(const k of ['per','sv','k','f','sat','c','fib','sug','p','na']){const c={};list.forEach(r=>{if(r[k]!=null)c[r[k]]=(c[r[k]]||0)+1});const e=Object.entries(c).sort((a,b)=>b[1]-a[1]);if(e.length&&(e.length===1||e[0][1]>e[1][1])){o[k]=+e[0][0];n[k]=e[0][1]}else if(e.length)n[k]=e.map(x=>x[0]).join('|')}return {o,n}}
+/* the tilt of the text: the angle where the rows of ink are sharpest */
+function skew(img,x,y,w,h){const c=prep(img,x,y,w,h,420,'bin'),W=c.width,H=c.height,d=c.getContext('2d').getImageData(0,0,W,H).data,P=[];for(let j=0;j<H;j++)for(let i=0;i<W;i++)if(!d[4*(j*W+i)])P.push([i-W/2,j-H/2]);
+  let best=0,top=-1;for(let a=-12;a<=12;a+=.5){const s=Math.sin(a*Math.PI/180),k=Math.cos(a*Math.PI/180),r=new Float64Array(2*(W+H));for(const [i,j] of P)r[Math.round(j*k-i*s)+W+H]++;let q=0;for(let z=1;z<r.length;z++)q+=(r[z]-r[z-1])**2;if(q>top){top=q;best=a}}return best}
+function turned(img,x,y,w,h,a){const s=Math.max(1,1000/w),c=document.createElement('canvas');c.width=w*s;c.height=h*s;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.translate(c.width/2,c.height/2);g.rotate(-a*Math.PI/180);g.scale(s,s);g.translate(-x-w/2,-y-h/2);g.drawImage(img,0,0);return c}
+/* the numbers must explain the calories: 4 for protein and carbs, 9 for fat. A lost decimal point (38 for 3.8) breaks this and is put back */
+const kc=(p,f,c)=>4*p+9*f+4*c,fitsK=(k,p,f,c)=>Math.abs(k-kc(p,f,c))<=Math.max(12,k*.12);
+function settle(list){const {o,n}=vote(list),alt=k=>{const s=new Map();list.forEach(r=>{const v=r[k];if(v==null)return;s.set(v,(s.get(v)||0)+1);if(Number.isInteger(v)&&v>=10)s.set(v/10,(s.get(v/10)||0)+.4)});return [...s].sort((a,b)=>b[1]-a[1]).slice(0,5)};
+  const need=['k','p','f','c'];let sure=false;
+  const A=need.map(alt);if(A.every(a=>a.length)){let best=null;for(const [k,a] of A[0])for(const [p,b] of A[1])for(const [f,c] of A[2])for(const [q,d] of A[3])if(fitsK(k,p,f,q)&&p+f+q<=(o.per===100?100:o.sv??1e3)*1.02){const s=a+b+c+d;if(!best||s>best[0])best=[s,k,p,f,q]}
+    if(best){sure=true;need.forEach((x,i)=>{o[x]=best[i+1]})}}
+  const warn=[];if(!sure)warn.push('kcal');if(o.sat!=null&&o.f!=null&&o.sat>o.f)warn.push('sat');if(o.sug!=null&&o.c!=null&&o.sug>o.c)warn.push('sug');if(o.fib!=null&&o.c!=null&&o.fib>o.c)warn.push('fib');if(o.fib!=null&&o.sug!=null&&o.c!=null&&o.fib+o.sug>o.c*1.1+1)warn.push('sum');
+  return {o,n,warn}}
+const PASS=[['flatL',1200],['binL',1500],['flat',1200],['gray',1200]];
+/* second look: every row that matters is cut out, enlarged and read alone */
+function rowsIn(lines){const o={};for(const l of lines){const r=rowOf(l.text);if(r&&r[0]!=='added'&&r[0]!=='trans'&&!o[r[0]]){const w=l.words.filter(x=>/[A-Za-z]/.test(x.text)),key={f:'fat',c:'carb',p:'prot',na:'sod',sat:'sat',fib:'fib',sug:'sug',k:'cal'}[r[0]];let a=w.find(x=>lev(x.text.toLowerCase().slice(0,key.length),key)<=1)||w[0];if(r[0]==='f')a=w[Math.max(0,w.indexOf(a)-1)];o[r[0]]={x0:a.bbox.x0,y0:Math.min(a.bbox.y0,a.bbox.y0),y1:a.bbox.y1,h:a.bbox.y1-a.bbox.y0,xe:l.words.find(x=>/\d/.test(x.text)&&x.bbox.x0>a.bbox.x1)?.bbox.x1||0}}}return o}
+/* rec may work on several pictures at once. A row all four readings agree on gets one enlarged look, any other row gets three */
+async function readLabel(img,box,rec,tell=()=>{}){const a=skew(img,...box),c=turned(img,...box,a),list=[],R={},FINE=[['gray',2.2],['flat',2.6],['gray',3.2]];let done=0,all=PASS.length+10;const step=()=>tell(Math.min(1,++done/all));
+  const P=await Promise.all(PASS.map(async([m,w])=>{const r=await rec(prep(c,0,0,c.width,c.height,w,m),'6');step();return [r,c.width/w]}));
+  for(const [r,q] of P){list.push(parseLabel(r.text));for(const [k,v] of Object.entries(rowsIn(r.lines)))if(!R[k]&&v.h*q>4)R[k]={x:v.x0*q,y:v.y0*q,h:v.h*q,xe:v.xe*q}}
+  const same=k=>new Set(list.slice(0,PASS.length).map(r=>r[k]??null)).size===1,jobs=Object.keys(R).flatMap(k=>(same(k)?FINE.slice(0,1):FINE).map(f=>[k,...f]));all=PASS.length+jobs.length;
+  const F=await Promise.all(jobs.map(async([k,m,s])=>{const z=R[k],x=Math.max(0,z.x-z.h*.5),y=Math.max(0,z.y-z.h*.75),h=z.h*2.6,w=Math.min(c.width-x,Math.max(z.h*(k==='c'||k==='sat'?17:13),z.xe?z.xe-x+z.h*2.5:0)),r=await rec(prep(c,x,y,w,h,Math.round(w*Math.max(1.2,s*22/z.h)),m),'6');step();return [k,parseLabel(r.text)[k]]}));
+  for(const [k,v] of F)if(v!=null)list.push({[k]:v},{[k]:v});
+  const S=settle(list),doubt=[];for(const k of ['sv','k','p','f','c','fib','sat','sug','na']){const v=S.o[k];if(v==null)continue;const L=list.map(r=>r[k]).filter(x=>x!=null),n=L.filter(x=>x===v).length;if(n<(k==='sv'?2:5)||n/L.length<.7||Number.isInteger(v)&&(k==='fib'&&v>9||L.some(x=>x!==v&&Math.floor(x)===v)))doubt.push(k)}
+  const W={sat:['sat','f'],sug:['sug','c'],fib:['fib','c'],sum:['fib','sug']};S.warn.forEach(q=>(W[q]||[]).forEach(k=>{if(!doubt.includes(k))doubt.push(k)}));
+  return {...S,doubt,list,a,pic:c,jobs:jobs.length}}
+/* where the table is in a whole photo: the rows whose names were read, plus room for the rows that were not */
+const ORDER=['sv','k','f','sat','na','c','fib','sug','p'];
+async function locate(img,rec,W=1300){const w=Math.min(W,img.width*1.6),q=img.width/w,r=await rec(prep(img,0,0,img.width,img.height,w,'flat'),'11'),B=[];
+  for(const l of r.lines){const k=rowOf(l.text);if(!k||k[0]==='added'||k[0]==='k'&&/energy/i.test(l.text))continue;const ws=l.words.filter(x=>/[A-Za-z]{3}/.test(x.text));if(ws.length)B.push({k:k[0],x0:Math.min(...ws.map(x=>x.bbox.x0)),x1:Math.max(...ws.map(x=>x.bbox.x1)),y0:l.bbox.y0,y1:l.bbox.y1,h:Math.min(...ws.map(x=>x.bbox.y1-x.bbox.y0))})}
+  const n=new Set(B.map(b=>b.k)).size;if(n<3)return {n,box:null};
+  const md=f=>{const a=B.map(f).sort((a,b)=>a-b);return a[a.length>>1]},h=md(b=>b.h),cx=md(b=>b.x0),G=B.filter(b=>Math.abs(b.x0-cx)<h*16),ix=G.map(b=>ORDER.indexOf(b.k)).filter(i=>i>=0),x0=Math.min(...G.map(b=>b.x0)),x1=Math.max(...G.map(b=>b.x1)),y0=Math.min(...G.map(b=>b.y0)),y1=Math.max(...G.map(b=>b.y1)),pt=h*2.1,lo=Math.min(...ix),hi=Math.max(...ix);
+  const X0=Math.max(0,x0-h*8),Y0=Math.max(0,y0-h*5-lo*pt),dx=r.lines.flatMap(l=>l.words).filter(z=>/\d/.test(z.text)&&z.bbox.x0>x0&&z.bbox.y1>y0-h&&z.bbox.y0<y1+h&&z.bbox.y1-z.bbox.y0<h*2.2).map(z=>z.bbox.x1),X1=Math.min(w,Math.max(x1+h*8,x0+h*22,Math.min(Math.max(0,...dx)+h*3,x0+h*48))),Y1=Math.min(img.height/q,y1+h*3+(ORDER.length-1-hi)*pt);return {n,box:[X0*q,Y0*q,(X1-X0)*q,(Y1-Y0)*q]}}
+const ocrUrl=f=>new URL(OCR.dir+f,document.baseURI).href;
+/* the reader is about 7 MB, once; after that the phone keeps it */
+async function ocrGet(tell){const L=[['tesseract.min.js',62961],['worker.min.js',111307],['tesseract-core-simd-lstm.wasm.js',3899472],['eng.bin?f=/eng.traineddata',2952873]],sum=L.reduce((a,x)=>a+x[1],0);let got=0;
+  await Promise.all(L.map(async([f])=>{const r=await fetch(ocrUrl(f));if(!r.ok)throw Error('net');const rd=r.body.getReader();for(;;){const {done,value}=await rd.read();if(done)break;got+=value.length;tell(Math.min(1,got/sum))}}));
+  if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement('script');s.src=ocrUrl(L[0][0]);s.onload=ok;s.onerror=()=>no(Error('net'));document.head.append(s)});
+  const n=Math.max(1,Math.min(3,Math.floor((navigator.hardwareConcurrency||4)/3))),mk=()=>Tesseract.createWorker('eng',1,{workerPath:ocrUrl(L[1][0]),corePath:ocrUrl(L[2][0]),langPath:ocrUrl('eng.bin?f='),gzip:false,cacheMethod:'none'});
+  OCR.all=await Promise.race([Promise.all(Array.from({length:n},mk)),new Promise((_,no)=>setTimeout(()=>no(Error('slow')),60000))]);const free=[...OCR.all],wait=[];
+  return async(c,psm)=>{const k=free.pop()||await new Promise(r=>wait.push(r));try{await k.setParameters({tessedit_pageseg_mode:psm,preserve_interword_spaces:'1'});const d=(await k.recognize(c,{},{text:true,blocks:true})).data;return {text:d.text,lines:(d.blocks||[]).flatMap(b=>b.paragraphs).flatMap(p=>p.lines)}}finally{const w=wait.shift();w?w(k):free.push(k)}}}
+const ocrOn=tell=>{clearTimeout(OCR.tm);return OCR.p=OCR.p||ocrGet(tell).catch(e=>{OCR.p=null;throw e})};
+/* free the memory a minute after the form is closed */
+function ocrRest(){clearTimeout(OCR.tm);if(OCR.p)OCR.tm=setTimeout(()=>{if(FF&&FF.ph&&FF.ph.st==='busy')return ocrRest();OCR.all.forEach(w=>w.terminate());OCR.all=[];OCR.p=null},60000)}
+async function picOf(file){const u=URL.createObjectURL(file);try{const i=new Image();i.src=u;await i.decode();const s=Math.min(1,2600/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*s);c.height=Math.round(i.naturalHeight*s);const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(i,0,0,c.width,c.height);return c}finally{URL.revokeObjectURL(u)}}
+const side=(c,cw)=>{const o=document.createElement('canvas');o.width=c.height;o.height=c.width;const g=o.getContext('2d');g.translate(o.width/2,o.height/2);g.rotate(cw?Math.PI/2:-Math.PI/2);g.drawImage(c,-c.width/2,-c.height/2);return o};
+async function findT(c,rec){let b={c,...await locate(c,rec)};if(b.n<5){const L=[[c,2000],[side(c,1)],[side(c,0)]];(await Promise.all(L.map(async([x,w])=>({c:x,...await locate(x,rec,w)})))).forEach(x=>{if(x.box&&x.n>b.n)b=x})}return b}
+async function phRead(file){const s=FF;if(!s||!file)return;const ph=s.ph={st:'busy',p:0,m:'get'},show=()=>{if(FF!==s||s.ph!==ph)return;const e=$('phb');if(e){e.firstElementChild.style.width=R(ph.p*100)+'%';$('pht').textContent=W().phB[ph.m]}};renderFF();
+  const end=(st,why)=>{ph.st=st;ph.why=why;if(FF===s&&s.ph===ph)renderFF()};let c,rec;
+  try{c=await picOf(file)}catch(e){return end('fail','pic')}
+  try{rec=await ocrOn(p=>{ph.p=p*.3;show()})}catch(e){console.error(e);return end('fail','net')}
+  try{ph.m='find';ph.p=.32;show();const b=await findT(c,rec);if(s.ph!==ph)return;if(!b.box)return end('fail','none');
+    ph.m='read';ph.p=.4;show();const r=await readLabel(b.c,b.box,rec,p=>{ph.p=.4+p*.6;show()});if(s.ph!==ph)return;
+    const o=r.o,to={fib:'fi',sat:'sa',sug:'su'},per=o.per===100;if(['k','p','f','c'].filter(k=>o[k]!=null).length<2)return end('fail','none');
+    Object.assign(s,{per:per?'100':'sv',sv:per?null:o.sv??null,k:o.k??null,p:o.p??null,f:o.f??null,c:o.c??null,fi:o.fib??null,sa:o.sat??null,su:o.sug??null,na:o.na??null,dirty:1,tb:1});delete s.src;s.note='';
+    const ask=new Set(r.doubt.map(k=>to[k]||k));['k','p','f','c',...(per?[]:['sv'])].forEach(k=>{if(s[k]==null||r.warn.includes('kcal')&&k!=='sv')ask.add(k)});if(per)ask.delete('sv');ph.ask=[...ask];
+    /* half of the table is unclear: leave those empty rather than show guesses */
+    ph.bad=['sv','k','p','f','c'].filter(k=>ask.has(k)).length>3;if(ph.bad)ask.forEach(k=>{s[k]=null});
+    const q=Math.min(1,1100/r.pic.width),v=document.createElement('canvas');v.width=r.pic.width*q;v.height=r.pic.height*q;const g=v.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(r.pic,0,0,v.width,v.height);ph.img=v.toDataURL('image/jpeg',.85);end('done')
+  }catch(e){console.error(e);end('fail','none')}}
+/* values the reader is not sure of: each one must be looked at before the food can be saved */
+const ffAsk=()=>FF&&FF.ph&&FF.ph.st==='done'?['sv','k','p','f','c','fi','sa','su','na'].filter(k=>FF.ph.ask.includes(k)):[];
+function ffSeen(k){const a=ffAsk();if(!a.includes(k))return;FF.ph.ask=FF.ph.ask.filter(x=>x!==k);const e=$('ff-'+k)?.closest('label');if(e){e.classList.remove('dbt');e.querySelector('em')?.remove()}const m=$('phs');if(m)m.textContent=phSay()}
+function ffGo(k){const e=$('ff-'+k);if(!e)return;const d=e.closest('details');if(d)d.open=true;e.focus({preventScroll:true});e.closest('label').scrollIntoView({block:'center'})}
+const phSay=()=>{const n=ffAsk().length,w=W();return n&&FF.ph.bad?w.phBad:n?w.phSome(n):w.phAll};
+document.addEventListener('focusout',ev=>{const k=FF&&ev.target.dataset?.ff;if(k&&ev.target.isConnected)ffSeen(k)});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.id==='ff-cam'||t.id==='ff-pic'){const f=t.files&&t.files[0];t.value='';if(f)phRead(f)}});
+document.addEventListener('toggle',ev=>{if(FF&&ev.target.id==='ffm')FF.mo=ev.target.open},true);
+function phH(){const w=W(),p=FF.ph,st=p?p.st:'',pick=`<input type="file" id="ff-cam" accept="image/*" capture="environment" hidden><input type="file" id="ff-pic" accept="image/*" hidden>`,two=(a,b,q)=>`<div class="ph2"><button class="ph1${q?' q':''}" data-a="m-phc">${I('cam')}<span>${esc(a)}</span></button><button class="ghost" data-a="m-php">${esc(b)}</button></div>`;
+  if(st==='busy')return `<div class="phc"><p id="pht" role="status">${esc(w.phB[p.m])}</p><div class="phb" id="phb"><u style="width:${R(p.p*100)}%"></u></div><p class="hint">${esc(w.phB1)}</p></div>`;
+  if(st==='done')return `<div class="phc"><p id="phs" role="status">${esc(phSay())}</p>${two(w.phAgain,w.phPick,1)}${pick}</div><div class="phi" tabindex="0" role="region" aria-label="${esc(w.phImg)}"><img src="${p.img}" alt="${esc(w.phImg)}"></div>`;
+  return `<div class="phc">${st==='fail'?`<p class="er" role="status">${esc(w.phF[p.why])}</p>`:''}${two(w.phT,w.phPick)}<p class="hint">${esc(w.phS)}</p>${pick}</div>`}
 /* a food from its label */
 const ffV=k=>FF[k]==null?0:FF[k];
-function ffCheck(){const w=W(),q=FF.per==='sv'?(FF.sv>0?100/FF.sv:0):1,o={k:ffV('k')*q,p:ffV('p')*q,f:ffV('f')*q,c:ffV('c')*q};
-  o.need=!FF.n.trim()?w.ffNoN:FF.per==='sv'&&!(FF.sv>0)?w.ffNoS:FF.k==null?w.ffNoK:'';
+function ffCheck(){const w=W(),nt=FF.tb===0,q=FF.per==='sv'?(FF.sv>0?100/FF.sv:0):1,o={k:ffV('k')*q,p:ffV('p')*q,f:ffV('f')*q,c:ffV('c')*q};
+  o.q=q;o.need=nt&&!FF.ref?w.pkNo:!FF.n.trim()?w.ffNoN:FF.per==='sv'&&!(FF.sv>0)?w.ffNoS:FF.k==null?w.ffNoK:'';
   const ex=4*o.p+9*o.f+4*o.c;o.err='';o.warn='';
   if(q&&o.p+o.f+o.c>101)o.err=w.ffMac;
   else if(q&&ex>0&&FF.k!=null&&Math.abs(o.k-ex)>Math.max(25,ex*.2))o.warn=o.k/ex>3.6&&o.k/ex<4.9?w.ffKj(kn(ffV('k')/4.184)):w.ffOff(kn(ex/q));
+  if(!o.warn&&FF.sa!=null&&FF.f!=null&&FF.sa>FF.f)o.warn=w.ffSat;if(!o.warn&&FF.su!=null&&FF.c!=null&&FF.su>FF.c)o.warn=w.ffSug;
   if(q&&o.k>905&&!o.err)o.err=o.warn&&o.k/ex>3.6&&o.k/ex<4.9?o.warn:w.ffMax;
   return o}
 function ffUpd(){const w=W(),o=ffCheck(),e=$('ffw');e.textContent=o.err||o.warn;e.classList.toggle('er',!!o.err);
   $('mfoot').innerHTML=`<div class="tot"><span class="big">${N(FF.k==null||(FF.per==='sv'&&!(FF.sv>0))?'—':kn(o.k))}</span><span>${esc(w.per)}</span></div><button class="go" data-a="m-fsave">${I('check')}<span>${esc(w.ffSave)}</span></button>`}
-function renderFF(){const w=W(),L=T(),v=k=>FF[k]==null?'':esc(fmtN(FF[k])),inp=(k,l,c='')=>`<label${c}>${esc(l)}<input data-ff="${k}" id="ff-${k}" inputmode="decimal" autocomplete="off" value="${v(k)}"></label>`,old=$('msb').querySelector('.mb'),y=FF.drawn&&old?old.scrollTop:0;FF.drawn=1;
-  $('msb').innerHTML=`${headH(FF.id?w.ffEdit:w.ffNew)}<div class="mb">${FF.note?`<p class="ffn">${esc(w.scN[FF.note])}</p>`:''}<p class="lab" id="ffl" style="margin-top:4px">${esc(w.ffN)}</p><input class="txt" id="ff-n" data-ff="n" maxlength="60" autocomplete="off" aria-labelledby="ffl" placeholder="${esc(w.ffPh)}" value="${esc(FF.n)}">
-   <p class="lab">${esc(w.ffPer)}</p>${segH('m-fper',FF.per,[['100',w.ffP[100]],['sv',w.ffP.sv]])}
-   <div class="pf">${FF.per==='sv'?inp('sv',w.ffSv,' class="full"'):''}${inp('k',w.ffK)}${inp('p',w.xP)}${inp('f',w.xF)}${inp('c',w.xC)}</div>
+function renderFF(){const w=W(),L=T(),v=k=>FF[k]==null?'':esc(fmtN(FF[k])),dbt=ffAsk(),inp=(k,l,c='')=>`<label class="${c}${dbt.includes(k)?' dbt':''}"><span>${esc(l)}${dbt.includes(k)?`<em>${esc(w.phChk)}</em>`:''}</span><input data-ff="${k}" id="ff-${k}" inputmode="decimal" autocomplete="off" value="${v(k)}"></label>`,old=$('msb').querySelector('.mb'),y=FF.drawn&&old?old.scrollTop:0;FF.drawn=1;
+  $('msb').innerHTML=`${headH(FF.id?w.ffEdit:w.ffNew)}<div class="mb">${FF.note?`<p class="ffn">${esc(w.scN[FF.note])}</p>`:''}<p class="lab" id="ffl" style="margin-top:4px">${esc(w.ffN)}</p><input class="txt" id="ff-n" data-ff="n" maxlength="60" autocomplete="off" aria-labelledby="ffl" placeholder="${esc(FF.tb===0?w.pkPh:w.ffPh)}" value="${esc(FF.n)}">
+   ${FF.id||FF.note==='off'||FF.ph&&FF.ph.st==='done'?'':`<p class="lab">${esc(w.tbT)}</p>${segH('m-ftb',FF.tb===0?'0':'1',[['1',w.tbV[0]],['0',w.tbV[1]]],w.tbT)}`}${FF.tb===0?`${ntH()}<p class="ffw" id="ffw" role="status"></p>`:`
+   ${phH()}<p class="lab">${esc(w.ffPer)}</p>${segH('m-fper',FF.per,[['100',w.ffP[100]],['sv',w.ffP.sv]])}
+   <div class="pf">${FF.per==='sv'?inp('sv',w.ffSv,'full'):''}${inp('k',w.ffK)}${inp('p',w.xP)}${inp('f',w.xF)}${inp('c',w.xC)}${inp('fi',w.xFi,'full')}</div>
+   <details class="msrc more" id="ffm"${FF.mo||dbt.some(k=>XK.includes(k)&&k!=='fi')?' open':''}><summary>${esc(w.more1)}${I('chev','chev')}</summary><div class="pf">${inp('sa',w.xSa)}${inp('su',w.xSu)}${inp('na',w.xNa,'full')}</div><p>${esc(w.moreS)}</p></details>
    <p class="ffw" id="ffw" role="status"></p><p class="hint">${esc(w.ffBlank)}</p>
-   <p class="lab">${esc(w.ffSt)}</p>${segH('m-fst',FF.st,[['n',w.ffStV.n],['r',w.ffStV.r]])}<p class="hint">${esc(w.ffStS[FF.st])}</p>
+   <p class="lab">${esc(w.ffSt)}</p>${segH('m-fst',FF.st,[['n',w.ffStV.n],['r',w.ffStV.r]])}<p class="hint">${esc(FF.st==='r'&&FF.bc?w.pkR:w.ffStS[FF.st])}</p>`}
    ${FF.id?`<button class="ghost del" data-a="m-fdel">${esc(w.delF)}</button><p class="hint">${esc(w.keepS)}</p>`:''}</div><div class="mf" id="mfoot"></div>`;
   $('msb').querySelector('.mb').scrollTop=y;ffUpd()}
 function showSheet(){if($('toastB').textContent===W().reopen){$('toast').classList.remove('on');toastFn=null}$('ms').classList.add('on');[document.querySelector('.wrap'),$('tabs'),$('dock')].forEach(e=>e.inert=true);$('mst').focus({preventScroll:true})}
 function openSheet(d,isDraft){MD=d;FF=null;scEnd();mq=mc='';MD.keep=!d.id&&!d.rid&&(isDraft||!drafted())?1:0;renderSheet(false);showSheet()}
-function openFF(o,from){FF={n:'',per:'100',sv:null,k:null,p:null,f:null,c:null,st:from&&MD&&MD.kind==='recipe'?'r':'n',...o,from:from?1:0};if(!from)MD=null;renderFF();if(!from)showSheet();else $('mst').focus({preventScroll:true})}
-function hideSheet(){scEnd();$('ms').classList.remove('on');[document.querySelector('.wrap'),$('tabs'),$('dock')].forEach(e=>e.inert=false);MD=null;FF=null;render();$('mgo')?.focus({preventScroll:true})}
+function openFF(o,from){FF={n:'',tb:1,pq:'',ref:null,per:'100',sv:null,k:null,p:null,f:null,c:null,fi:null,sa:null,su:null,na:null,ph:null,st:from&&MD&&MD.kind==='recipe'?'r':'n',...o,from:from?1:0};if(!from)MD=null;renderFF();if(!from)showSheet();else $('mst').focus({preventScroll:true})}
+function hideSheet(){scEnd();ocrRest();$('ms').classList.remove('on');[document.querySelector('.wrap'),$('tabs'),$('dock')].forEach(e=>e.inert=false);MD=null;FF=null;render();$('mgo')?.focus({preventScroll:true})}
 function closeSheet(){
   if(SC&&SC.from){scEnd();renderSheet(false);return}
   if(FF&&FF.from){FF=null;renderSheet(false);return}
@@ -1735,7 +1879,8 @@ const toMD=(m,d)=>({...newMD(),d,t:m.t,oil:m.oil||'u',sum:!!m.sum,it:m.it.map(x=
 const undoDel=(msg,back)=>toast(msg,T().undo,()=>{back();render()});
 document.addEventListener('input',ev=>{const t=ev.target;
   if(SC){if(t.id==='sc-c'){SC.code=digits(t.value);scFoot()}return}
-  if(FF&&t.dataset.ff){const k=t.dataset.ff;FF[k]=k==='n'?t.value:pn(t.value);FF.dirty=1;ffUpd();return}
+  if(FF&&t.id==='ff-q'){FF.pq=t.value;$('ff-l').innerHTML=pkH();return}
+  if(FF&&t.dataset.ff){const k=t.dataset.ff;FF[k]=k==='n'?t.value:pn(t.value);ffSeen(k);FF.dirty=1;ffUpd();return}
   if(!MD||FF)return;
   if(t.dataset.mg!=null){MD.it[+t.dataset.mg][isSum(MD)?'r':'g']=pn(t.value);upd(1)}
   else if(t.id==='mcw'){MD.cw=pn(t.value);upd(1)}else if(t.id==='mrn'){MD.rn=t.value;upd(1)}
@@ -1752,12 +1897,16 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a^="m-"]
   else if(a==='rdel'){const id=MD.rid,o=M.rec[id];delete M.rec[id];const ok=saveRec(id);hideSheet();if(ok)undoDel(w.deldR,()=>{M.rec[id]=o;saveRec(id)})}
   else if(a==='newfood')openFF({});
   else if(a==='label')openFF({n:mq.trim()},true);
-  else if(a==='fedit'){const f=M.foods[m],q=f.per==='sv'?f.sv/100:1;openFF({id:m,bc:f.bc,src:f.src,n:f.n,st:f.st,per:f.per||'100',sv:f.sv??null,k:num(f.k*q),p:num(f.p*q),f:num(f.f*q),c:num(f.c*q)})}
+  else if(a==='fedit'){const f=M.foods[m],q=f.per==='sv'?f.sv/100:1;openFF({id:m,bc:f.bc,src:f.src,n:f.n,st:f.st,per:f.per||'100',sv:f.sv??null,k:num(f.k*q),p:num(f.p*q),f:num(f.f*q),c:num(f.c*q),...Object.fromEntries(XK.filter(x=>f[x]!=null).map(x=>[x,num(f[x]*q)]))})}
   else if(a==='fdel'){const id=FF.id,o=M.foods[id];delete M.foods[id];const ok=saveFood(id);hideSheet();if(ok)undoDel(w.deldF,()=>{M.foods[id]=o;saveFood(id)})}
   else if(a==='fper'){FF.per=v;FF.dirty=1;renderFF()}
+  else if(a==='ftb'){const nt=v==='0';if(nt!==(FF.tb===0)){if(!nt&&FF.ref){if(FF.auto===FF.n)FF.n='';Object.assign(FF,{ref:null,auto:'',k:null,p:null,f:null,c:null,fi:null,sa:null,su:null,na:null,st:FF.from&&MD&&MD.kind==='recipe'?'r':'n'})}FF.tb=nt?0:1;FF.dirty=1;renderFF()}}
+  else if(a==='fpk'){FF.ref=null;FF.dirty=1;renderFF();$('ff-q').focus({preventScroll:true})}
+  else if(a==='fpick'){const x=FM.get(b.dataset.f),own=FF.n.trim();if(!own||own===FF.auto)FF.n=FF.auto=fn(x);delete FF.src;Object.assign(FF,{ref:x.id,per:'100',sv:null,k:x.k,p:x.p,f:x.f,c:x.c,fi:x.fi??null,sa:null,su:null,na:null,ph:null,st:x.st==='r'&&!x.both?'r':'n',dirty:1});renderFF();$('msb').querySelector('.frf').scrollIntoView({block:'nearest'})}
+  else if(a==='phc'||a==='php')$(a==='phc'?'ff-cam':'ff-pic').click();
   else if(a==='fst'){FF.st=v;FF.dirty=1;renderFF()}
-  else if(a==='fsave'){const o=ffCheck();if(o.need){toast(o.need);$(o.need===w.ffNoN?'ff-n':o.need===w.ffNoS?'ff-sv':'ff-k').focus();return}if(o.err){toast(o.err);return}
-    const id=FF.id||'f'+Date.now();M.foods[id]={n:FF.n.trim(),st:FF.st,k:r4(o.k),p:r4(o.p),f:r4(o.f),c:r4(o.c),per:FF.per,sv:FF.per==='sv'?FF.sv:null,at:Date.now(),...(FF.bc?{bc:FF.bc}:{}),...(FF.src?{src:FF.src}:{})};const ok=saveFood(id),from=FF.from,st=FF.st;
+  else if(a==='fsave'){const o=ffCheck(),ck=ffAsk();if(FF.ph&&FF.ph.st==='busy'){toast(w.phWait);return}if(ck.length){toast(w.phAsk(ck.length));ffGo(ck[0]);return}if(o.need){toast(o.need);$(o.need===w.pkNo?'ff-q':o.need===w.ffNoN?'ff-n':o.need===w.ffNoS?'ff-sv':'ff-k').focus();return}if(o.err){toast(o.err);return}
+    const id=FF.id||'f'+Date.now();M.foods[id]={n:FF.n.trim(),st:FF.st,k:r4(o.k),p:r4(o.p),f:r4(o.f),c:r4(o.c),per:FF.per,sv:FF.per==='sv'?FF.sv:null,at:Date.now(),...Object.fromEntries(XK.filter(x=>FF[x]!=null).map(x=>[x,r4(FF[x]*o.q)])),...(FF.bc?{bc:FF.bc}:{}),...(FF.src?{src:FF.src}:{})};const ok=saveFood(id),from=FF.from,st=FF.st==='r'&&FF.bc?'n':FF.st;
     if(!from){if(FF.scan&&ok&&st!=='r')startWith(id);else hideSheet();if(ok)toast(w.ffSaved);return}
     FF=null;mq=mc='';if(st==='r'&&MD.kind==='plate')renderSheet(false);else{MD.it.push(newIt(id));renderSheet(false,true);toIng(MD.it.length-1)}if(ok)toast(w.ffSaved)}
   else if(a==='close')closeSheet();
@@ -1788,20 +1937,20 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('ms').classList
 window.addEventListener('hashchange',()=>{if(view!=='meals')mDay=null});
 /* ----- backup, restore, export ----- */
 function mRestore(j){ /* every value is checked: a file can be edited by hand. A part the file does not have stays as it is */
-  const obj=x=>x&&typeof x==='object'&&!Array.isArray(x),v=x=>typeof x==='number'&&isFinite(x)&&x>=0?x:0,id=s=>/^[\w-]{1,40}$/.test(s),tx=s=>String(s??'').slice(0,60),st=s=>['c','r','n','m'].includes(s)?s:'n',vals=x=>({k:v(x.k),p:v(x.p),f:v(x.f),c:v(x.c)});
-  const its=l=>(Array.isArray(l)?l:[]).filter(x=>obj(x)&&id(x.f)&&(obj(x.s)||FM.has(x.f))).map(x=>({f:x.f,g:v(x.g),k:v(x.k),...(typeof x.r==='number'?{r:v(x.r)}:{}),...(obj(x.s)&&!FM.has(x.f)?{s:{n:tx(x.s.n),st:st(x.s.st),...vals(x.s)}}:{})}));
+  const obj=x=>x&&typeof x==='object'&&!Array.isArray(x),v=x=>typeof x==='number'&&isFinite(x)&&x>=0?x:0,id=s=>/^[\w-]{1,40}$/.test(s),tx=s=>String(s??'').slice(0,60),st=s=>['c','r','n','m'].includes(s)?s:'n',vals=x=>({k:v(x.k),p:v(x.p),f:v(x.f),c:v(x.c)}),more=(x,l)=>Object.fromEntries(l.filter(k=>typeof x[k]==='number'&&isFinite(x[k])&&x[k]>=0).map(k=>[k,x[k]]));
+  const its=l=>(Array.isArray(l)?l:[]).filter(x=>obj(x)&&id(x.f)&&(obj(x.s)||FM.has(x.f))).map(x=>({f:x.f,g:v(x.g),k:v(x.k),...(typeof x.r==='number'?{r:v(x.r)}:{}),...(obj(x.s)&&!FM.has(x.f)?{s:{n:tx(x.s.n),st:st(x.s.st),...vals(x.s),...more(x.s,['fi'])}}:{})}));
   const old=M,pick=(src,cur,ok,f)=>{if(!obj(src))return cur;const o={};Object.entries(src).forEach(([k,x])=>{if(ok(k)&&obj(x)){const y=f(x);if(y)o[k]=y}});return o};
   M={days:pick(j.meals,old.days,k=>/^\d{4}-\d{2}-\d{2}$/.test(k),x=>{const m=(Array.isArray(x.m)?x.m:[]).filter(q=>obj(q)&&id(q.id)).map(q=>({id:q.id,t:MTYPES.includes(q.t)?q.t:'s',...vals(q),lo:v(q.lo),hi:v(q.hi),ok:v(q.ok),it:its(q.it),at:v(q.at),...(OILS[q.oil]?{oil:q.oil}:{}),...(q.sum?{sum:true}:{})}));return m.length?{goal:obj(x.goal)&&v(x.goal.k)?vals(x.goal):goalNow(),m}:null}),
     rec:pick(j.recipes,old.rec,id,x=>({n:tx(x.n),...vals(x),w:v(x.w),src:{it:its(x.src&&x.src.it)},at:v(x.at)})),
-    foods:pick(j.foods,old.foods,id,x=>({n:tx(x.n),st:x.st==='r'?'r':'n',...vals(x),per:x.per==='sv'&&v(x.sv)?'sv':'100',sv:v(x.sv)||null,at:v(x.at),...(typeof x.bc==='string'&&bcOk(x.bc)?{bc:x.bc}:{}),...(x.src==='off'?{src:'off'}:{})}))};
+    foods:pick(j.foods,old.foods,id,x=>({n:tx(x.n),st:x.st==='r'?'r':'n',...vals(x),per:x.per==='sv'&&v(x.sv)?'sv':'100',sv:v(x.sv)||null,at:v(x.at),...more(x,XK),...(typeof x.bc==='string'&&bcOk(x.bc)?{bc:x.bc}:{}),...(x.src==='off'?{src:'off'}:{})}))};
   if(mode==='db')[['meals','days'],['recipes','rec'],['foods','foods']].forEach(([l,k])=>{Object.keys(old[k]).forEach(i=>{if(!M[k][i])mPut(l,i,null)});Object.keys(M[k]).forEach(i=>mPut(l,i,M[k][i]))});
   else mPut()}
 const r1=v=>Math.round(v*10)/10;
 function mealRows(){const w=W(),o=[];Object.keys(M.days).sort().forEach(d=>mealsOf(d).forEach(m=>{const t=w.types[m.t]||w.types.s;
-  m.it.forEach(x=>{const F=iF(x);if(!F)return;const q=x.g/100;o.push([d,t,fn(F),w.st[F.st]||'',x.g,R(x.k),r1(F.p*q),r1(F.f*q),r1(F.c*q)])});
-  if(m.ok)o.push([d,t,m.oil==='u'?w.oilQ:w.oilS,'','',R(m.ok),0,r1(m.ok/8.84),0])}));return o}
-function myFoodRows(){const w=W(),f=(k,x,s)=>[k,x.n,s,r1(x.k),r1(x.p),r1(x.f),r1(x.c),x.w||''];return [...Object.values(M.rec).map(x=>f(w.xRec,x,w.st.c)),...Object.values(M.foods).map(x=>f(w.xUsr,x,w.st[x.st]))]}
-const mealSheets=()=>{const w=W(),a=mealRows(),b=myFoodRows(),o=[];if(a.length)o.push([w.xMeals,[[T().colDate,w.xMeal,w.xFood,w.xSt,w.xG,w.xK,w.xP,w.xF,w.xC],...a],[12,12,28,12,12,12,14,14,14]]);if(b.length)o.push([w.xFoods,[[w.xKind,w.xName,w.xSt,w.x100(w.xK),w.x100(w.xP),w.x100(w.xF),w.x100(w.xC),w.xCw],...b],[12,28,12,22,24,24,24,18]]);return o};
+  m.it.forEach(x=>{const F=iF(x);if(!F)return;const q=x.g/100;o.push([d,t,fn(F),w.st[F.st]||'',x.g,R(x.k),r1(F.p*q),r1(F.f*q),r1(F.c*q),fiOf(x)==null?'':r1(fiOf(x)*q)])});
+  if(m.ok)o.push([d,t,m.oil==='u'?w.oilQ:w.oilS,'','',R(m.ok),0,r1(m.ok/8.84),0,0])}));return o}
+function myFoodRows(){const w=W(),f=(k,x,s)=>[k,x.n,s,r1(x.k),r1(x.p),r1(x.f),r1(x.c),x.w||'',x.fi==null?'':r1(x.fi)];return [...Object.values(M.rec).map(x=>f(w.xRec,x,w.st.c)),...Object.values(M.foods).map(x=>f(w.xUsr,x,w.st[x.st]))]}
+const mealSheets=()=>{const w=W(),a=mealRows(),b=myFoodRows(),o=[];if(a.length)o.push([w.xMeals,[[T().colDate,w.xMeal,w.xFood,w.xSt,w.xG,w.xK,w.xP,w.xF,w.xC,w.xFi],...a],[12,12,28,12,12,12,14,14,14,14]]);if(b.length)o.push([w.xFoods,[[w.xKind,w.xName,w.xSt,w.x100(w.xK),w.x100(w.xP),w.x100(w.xF),w.x100(w.xC),w.xCw,w.x100(w.xFi)],...b],[12,28,12,22,24,24,24,18,24]]);return o};
 function repMeals(){const w=W(),t=today(),all=Object.keys(M.days).filter(d=>mealsOf(d).length).sort();if(!all.length)return '';
   const past=all.filter(d=>d!==t),ds=past.length?past:all,av=k=>ds.reduce((a,d)=>a+sumOf(d)[k],0)/ds.length,ag=k=>ds.reduce((a,d)=>a+goalOf(d)[k],0)/ds.length,tile=(k,v,u,s)=>`<div><span class="r-k">${esc(k)}</span><span class="r-v">${v}${u?`<small>${esc(u)}</small>`:''}</span>${s?`<span class="r-s">${esc(s)}</span>`:''}</div>`;
   const Wd=720,H=190,l=44,r=8,tp=12,bt=24,days=Array.from({length:30},(_,i)=>addD(t,i-29)),vs=days.map(d=>sumOf(d).k),gs=days.map(d=>goalOf(d).k),hi=Math.ceil(Math.max(...vs,...gs)/500)*500,Y=v=>tp+(hi-v)/hi*(H-tp-bt),st=(Wd-l-r)/30,f='font-family="Barlow Condensed,sans-serif" font-size="14" fill="#6B706A"',lab=k=>esc(parse(k).toLocaleDateString(T().loc,{day:'numeric',month:'short'}));
